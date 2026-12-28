@@ -15,7 +15,7 @@
 :root{color-scheme:light;--ink:#222;--mute:#666;--line:#d6d6d6;--ok:#1c7a45;--no:#d8322a}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#fff;color:var(--ink);font:500 1.15rem/1.5 "Sour Gummy","Comic Sans MS",cursive;word-spacing:.12em}
-main{flex:1;width:100%;max-width:640px;margin:0 auto;padding:32px 20px 44px;text-align:center}
+main{flex:1;width:100%;max-width:640px;margin:0 auto;padding:52px 20px 44px;text-align:center}
 h1,h2{line-height:1.12;margin:0;text-wrap:balance}
 p{text-wrap:pretty}
 button,input{font:inherit;color:inherit;word-spacing:inherit}
@@ -67,6 +67,8 @@ h2{font-weight:800;font-size:clamp(1.6rem,6.4vw,2.1rem);margin-bottom:24px}
 .sayim li{grid-template-columns:3em 1fr;row-gap:0}
 .sayim small{grid-column:2}
 .sayim small{color:var(--mute);font-size:.88em}
+.dil{position:absolute;top:12px;right:14px;z-index:5;background:#fff;border:2.5px solid var(--ink);border-radius:10px;padding:5px 12px;font-weight:800;min-height:40px}
+.dil:hover{background:var(--ink);color:#fff}
 footer{height:74px;position:relative;overflow:hidden}
 footer::before{content:"";position:absolute;left:0;right:0;top:46px;height:5px;background:var(--ink)}
 footer::after{content:"";position:absolute;left:0;right:0;top:61px;height:4px;background:repeating-linear-gradient(90deg,#c9c9c9 0 26px,transparent 26px 50px)}
@@ -75,6 +77,7 @@ footer::after{content:"";position:absolute;left:0;right:0;top:61px;height:4px;ba
 </style>
 </head>
 <body>
+<button class="dil" id="dil"></button>
 <main id="app"></main>
 <footer aria-hidden="true"><svg id="car" viewBox="0 0 68 40"><path d="M5 30c-2-9 0-12 9-13 5-8 7-9 16-9 11 0 13 1 19 9 11 1 14 4 13 13z"/><path d="M31 9v8M17 17h31" fill="none"/><path d="M21 7c0-5 20-5 20 0z"/><circle cx="19" cy="31" r="6"/><circle cx="49" cy="31" r="6"/></svg></footer>
 <script>
@@ -165,6 +168,12 @@ const C=RAW.split('\n').map(l=>{const p=l.split('|');return{no:+p[0],ad:p[1],b:p
 // Bu illerde de sahiplenilen lezzetler: yanlış şık olarak çıkmasın
 const ORTAK={56:['Büryan'],37:['Etli ekmek'],5:['Bamya çorbası'],15:['Nokul'],32:['Nokul']};
 
+// Dil seçimi bütün Anıl Apps uygulamalarında ortaktır (?lang=en ya da ?lang=tr ile de açılır)
+const EN=(()=>{const q=new URLSearchParams(location.search).get('lang');let d=q==='en'||q==='tr'?q:null;try{if(d)localStorage.setItem('dil',d);else d=localStorage.getItem('dil')}catch(e){}return(d||((navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en'))==='en'})();
+function dilDegis(){try{localStorage.setItem('dil',EN?'tr':'en')}catch(e){}const u=new URL(location.href);u.searchParams.set('lang',EN?'tr':'en');location.href=u.href}
+document.documentElement.lang=EN?'en':'tr';
+const _=(tr,en)=>EN?en:tr,pc=v=>EN?v+'%':'%'+v;
+if(EN)document.title='Nerelisin? Where are you really from?';
 const $=s=>document.querySelector(s),app=$('#app');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -175,7 +184,7 @@ const fold=s=>low(s).replace(/[çğıöşüâ]/g,c=>({ç:'c',ğ:'g',ı:'i',ö:'o
 const lastV=s=>low(s).match(/[aeıioöuü]/g).pop();
 const uy=s=>({a:'ı',ı:'ı',e:'i',i:'i',o:'u',u:'u',ö:'ü',ü:'ü'}[lastV(s)]);
 const vow=s=>/[aeıioöuü]$/.test(low(s));
-const li=s=>s+'l'+uy(s);
+const li=s=>s+'l'+uy(s),kok=s=>EN?s:li(s);
 const in_=s=>s+"'"+(vow(s)?'n':'')+uy(s)+'n';
 const de=s=>s==='Kocaeli'?"Kocaeli'nde":s+"'"+(/[fstkçşhp]$/.test(low(s))?'t':'d')+(/[aıou]/.test(lastV(s))?'a':'e');
 const e_=s=>s==='Kocaeli'?"Kocaeli'ne":s+"'"+(vow(s)?'y':'')+(/[aıou]/.test(lastV(s))?'a':'e');
@@ -187,25 +196,31 @@ function yanlis(il,alan,ayni){ // başka illerden 3 farklı şık
   for(const c of iller){const u=c[alan].filter(x=>!yasak.has(x));if(u.length){const t=pick(u);yasak.add(t);out.push({t,p:0,il:c})}if(out.length===3)break}
   return out;
 }
-const DOGRU=['Tamam, bunu bildin.','Kapıdan içeri buyur.','Hemşehri kokusu aldım.','Bunu bilmek için orada doğmak lazımdı.','Teyzen duysa gururlanır.'];
+const DOGRU=EN?['Fine, you knew that one.','Come on in.','I smell a true local.','You have to be born there to know that.','Your aunt would be proud.']:['Tamam, bunu bildin.','Kapıdan içeri buyur.','Hemşehri kokusu aldım.','Bunu bilmek için orada doğmak lazımdı.','Teyzen duysa gururlanır.'];
 function sorular(il){
   const q=[],soru=(s,d,y)=>q.push({s,o:mix([{t:d,p:1},...y])});
   const near=mix(C.filter(c=>c!==il&&c.b===il.b)).slice(0,3);
-  soru(`Isınma turu. ${in_(il.ad)} plakası kaç?`,plk(il.no),near.map(c=>({t:plk(c.no),p:0,il:c})));
+  soru(_(`Isınma turu. ${in_(il.ad)} plakası kaç?`,`Warm-up. What is the licence plate code of ${il.ad}?`),plk(il.no),near.map(c=>({t:plk(c.no),p:0,il:c})));
   const d=mix(il.ilce);
-  soru(`Bunlardan hangisi ${in_(il.ad)} ilçesi?`,d[0],yanlis(il,'ilce',true));
+  soru(_(`Bunlardan hangisi ${in_(il.ad)} ilçesi?`,`Which of these is a district of ${il.ad}?`),d[0],yanlis(il,'ilce',true));
   const y=mix(il.yemek),g=mix(il.yer);
   const ek=[];
   if(d.length>3){const f=yanlis(il,'ilce',true)[0];
-    ek.push(()=>q.push({s:`Şu ilçelerden biri ${il.ad} sınırlarında değil. Hangisi kaçak?`,not:1,o:mix([{t:f.t,p:1,il:f.il},...d.slice(1,4).map(t=>({t,p:0}))])}))}
-  const ys=[`Annen aradı, "${de(il.ad)} yenir" dedi. Hangisi?`,`${il.ad} deyince sofraya hangisi gelir?`];
-  const gs=[`Misafir geldi, ${il.ad} gezdireceksin. Nereye götürürsün?`,`Bunlardan hangisi ${de(il.ad)}?`,`Eski bir ${il.ad} fotoğrafı buldun. Arka planda hangisi olabilir?`];
+    ek.push(()=>q.push({s:_(`Şu ilçelerden biri ${il.ad} sınırlarında değil. Hangisi kaçak?`,`One of these districts is not in ${il.ad}. Which one is the impostor?`),not:1,o:mix([{t:f.t,p:1,il:f.il},...d.slice(1,4).map(t=>({t,p:0}))])}))}
+  const ys=EN?[`Your mum called: "Eat this when you are in ${il.ad}." What did she mean?`,`Say ${il.ad}. What lands on the table?`]:[`Annen aradı, "${de(il.ad)} yenir" dedi. Hangisi?`,`${il.ad} deyince sofraya hangisi gelir?`];
+  const gs=EN?[`Guests have arrived and you are the ${il.ad} guide. Where do you take them?`,`Which of these is in ${il.ad}?`,`You found an old photo of ${il.ad}. What could be in the background?`]:[`Misafir geldi, ${il.ad} gezdireceksin. Nereye götürürsün?`,`Bunlardan hangisi ${de(il.ad)}?`,`Eski bir ${il.ad} fotoğrafı buldun. Arka planda hangisi olabilir?`];
   y.forEach((t,i)=>ek.push(()=>soru(ys[i],t,yanlis(il,'yemek'))));
   g.forEach((t,i)=>ek.push(()=>soru(gs[i],t,yanlis(il,'yer'))));
   // en az bir yer sorusu kalsın
   const yerIx=ek.length-g.length,sec=[...ek.slice(0,yerIx).slice(0,3),...ek.slice(yerIx)].slice(0,4);
   sec.forEach(f=>f());
-  const R=[
+  const R=EN?[
+    {s:`You see a car with a ${plk(il.no)} plate on the motorway. Your reaction?`,o:[['Honk, wave, chat from the next lane if needed',1],['I quietly think "one of ours"',.6],['Why would I look at the plate?',0]]},
+    {s:`Someone you just met is from ${il.ad} too. Your first words?`,o:[['"Whose family are you?"',1],['"Oh, which part?"',.7],['"Nice to meet you."',0]]},
+    {s:`You are driving back from ${il.ad}. What is in the boot?`,o:[['It will not close, and there is a sack on my lap',1],['A jar of something, contents unknown',.6],['My suitcase',0]]},
+    {s:`Someone speaks badly of ${il.ad}. What do you do?`,o:[['We can say it. Others cannot.',1],['I laugh, but I take note',.6],['I say they may have a point',0]]},
+    {s:`When were you last in ${il.ad}?`,o:[['I am there now, or I just got back',1],['Last holiday',.7],['I could not find it without navigation',0]]},
+    {s:`Somebody asks: "What is there in ${il.ad} anyway?"`,o:[['My forty-minute talk is ready',1],['I list the food until they go quiet',.7],['I wonder about that too',0]]}]:[
     {s:`Otoyolda ${plk(il.no)} plakalı araba gördün. Tepkin?`,o:[['Korna, selam, gerekirse yan şeritten sohbet',1],['İçimden "bizimkiler" derim',.6],['Plakaya niye bakayım?',0]]},
     {s:`Yeni tanıştığın biri de ${li(il.ad)} çıktı. İlk cümlen?`,o:[['"Kimlerdensin?"',1],['"Aaa, neresinden?"',.7],['"Ne güzel, memnun oldum."',0]]},
     {s:`${il.ad} dönüşü arabanın bagajında ne var?`,o:[['Bagaj kapanmıyor, bir çuval da kucağımda',1],['Bir kavanoz bir şey, içini bilmiyorum',.6],['Bavulum',0]]},
@@ -225,16 +240,16 @@ const car=x=>$('#car').style.left=`calc(${x*100}% - ${x*76}px + 4px)`;
 
 function giris(){
   clearInterval(tm);car(0);
-  app.innerHTML=`<div class="sign"><h1>Nerelisin?</h1>${DOOD}<p>Söyle, sonra gerçekten oralı mısın bakalım.</p></div><div class="posts"><i></i><i></i></div>
-  <label for="ad">Sana ne diye seslenilir?</label><input id="ad" maxlength="18" autocomplete="nickname" placeholder="Adın, lakabın, köydeki namın">
-  <label for="ara">Nerelisin?</label><input id="ara" autocomplete="off" placeholder="İl adı ya da plaka yaz"><div class="cities" id="liste"></div><section id="stat" hidden></section>
-  <div class="row"><button class="ghost" id="oyun">Oyunu paylaş</button></div><p class="say" aria-live="polite"></p>`;
+  app.innerHTML=`<div class="sign"><h1>Nerelisin?</h1>${DOOD}<p>${_('Söyle, sonra gerçekten oralı mısın bakalım.','Which Turkish province are you from? Say it, then we will see if it is true.')}</p></div><div class="posts"><i></i><i></i></div>
+  <label for="ad">${_('Sana ne diye seslenilir?','What do people call you?')}</label><input id="ad" maxlength="18" autocomplete="nickname" placeholder="${_('Adın, lakabın, köydeki namın','Name, nickname, village fame')}">
+  <label for="ara">${_('Nerelisin?','Your home province')}</label><input id="ara" autocomplete="off" placeholder="${_('İl adı ya da plaka yaz','Type a province or plate code')}"><div class="cities" id="liste"></div><section id="stat" hidden></section>
+  <div class="row"><button class="ghost" id="oyun">${_('Oyunu paylaş','Share the game')}</button></div><p class="say" aria-live="polite"></p>`;
   $('#ad').value=ad;$('#ad').oninput=e=>ad=e.target.value.trim();$('#ad').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#ara').focus()}};
   $('#oyun').onclick=oyunPaylas;istatistik();
   const ciz=()=>{const v=fold($('#ara').value.trim());
     const l=C.filter(c=>!v||fold(c.ad).includes(v)||plk(c.no).startsWith(v)||String(c.no)===v)
       .sort((a,b)=>v?fold(b.ad).startsWith(v)-fold(a.ad).startsWith(v)||a.ad.localeCompare(b.ad,'tr'):a.ad.localeCompare(b.ad,'tr'));
-    $('#liste').innerHTML=l.map(c=>`<button data-n="${c.no}"><b>${plk(c.no)}</b>${c.ad}</button>`).join('')||'<p>Öyle bir il bulamadım. İlçe yazdıysan ilini dene, 82. il ilan edilmediyse tabii.</p>'};
+    $('#liste').innerHTML=l.map(c=>`<button data-n="${c.no}"><b>${plk(c.no)}</b>${c.ad}</button>`).join('')||_('<p>Öyle bir il bulamadım. İlçe yazdıysan ilini dene, 82. il ilan edilmediyse tabii.</p>','<p>No such province. If that was a district, try its province, unless an 82nd one was declared today.</p>')};
   $('#ara').oninput=ciz;
   $('#ara').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if($('#ara').value.trim())$('#liste button')?.click()}};
   $('#liste').onclick=e=>{const b=e.target.closest('button');if(b)iddia(C.find(c=>c.no==b.dataset.n))};
@@ -242,15 +257,15 @@ function giris(){
 }
 function iddia(c){
   il=c;
-  app.innerHTML=`<div class="sign tab" style="--fs:${Math.min(16,96/il.ad.length)}vw"><h1>${il.ad}</h1><p>${ad?esc(ad)+" ":""}${ad?li(il.ad)+" olduğunu iddia ediyor":li(il.ad)+" olduğunu iddia ediyorsun"}</p></div><div class="posts"><i></i><i></i></div>
-  <h2 tabindex="-1" style="margin-top:26px">Gerçekten ${li(il.ad)} mısın?</h2><p>8 soru, her birine ${SURE} saniye. Anneni aramak serbest ama süre işler.</p>
-  <div class="row"><button class="go" id="b">Tabii ki, sor bakalım</button><button class="ghost" id="v">Yok, başka yerliyim</button></div>`;
-  app.querySelector('h2').textContent=`${ad?ad+', gerçekten':'Gerçekten'} ${li(il.ad)} m${uy(li(il.ad))}s${uy(li(il.ad))}n?`;
+  app.innerHTML=`<div class="sign tab" style="--fs:${Math.min(16,96/il.ad.length)}vw"><h1>${il.ad}</h1><p>${ad?esc(ad)+" ":""}${EN?(ad?"claims":"You claim")+" to be from "+il.ad:ad?li(il.ad)+" olduğunu iddia ediyor":li(il.ad)+" olduğunu iddia ediyorsun"}</p></div><div class="posts"><i></i><i></i></div>
+  <h2 tabindex="-1" style="margin-top:26px">Gerçekten ${li(il.ad)} mısın?</h2><p>${_(`8 soru, her birine ${SURE} saniye. Anneni aramak serbest ama süre işler.`,`8 questions, ${SURE} seconds each. You may call your mum, but the clock keeps running.`)}</p>
+  <div class="row"><button class="go" id="b">${_("Tabii ki, sor bakalım","Of course. Go ahead.")}</button><button class="ghost" id="v">${_("Yok, başka yerliyim","No, I am from elsewhere")}</button></div>`;
+  app.querySelector('h2').textContent=EN?`${ad?ad+', are':'Are'} you really from ${il.ad}?`:`${ad?ad+', gerçekten':'Gerçekten'} ${li(il.ad)} m${uy(li(il.ad))}s${uy(li(il.ad))}n?`;
   $('#b').onclick=()=>{Q=sorular(il);i=0;cevap=[];sor()};$('#v').onclick=giris;$('#b').focus();
 }
 function sor(){
   const q=Q[i];car(i/Q.length*.9);
-  app.innerHTML=`<div class="meta"><span>${il.ad} testi</span><span>${i+1} / ${Q.length}</span></div><div class="time"><i></i></div>
+  app.innerHTML=`<div class="meta"><span>${il.ad} ${_('testi','test')}</span><span>${i+1} / ${Q.length}</span></div><div class="time"><i></i></div>
   <h2 tabindex="-1">${esc(q.s)}</h2><div class="opts">${q.o.map((o,k)=>`<button data-k="${k}">${esc(o.t)}</button>`).join('')}</div><p class="say" aria-live="polite"></p><div id="n"></div>`;
   $('h2').focus({preventScroll:true});$('h2').style.outline='none';scrollTo(0,0);
   app.querySelector('.opts').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)ver(+b.dataset.k)};
@@ -262,52 +277,57 @@ function ver(k){
   bs.forEach((b,j)=>{b.disabled=true;if(q.ref?j===k:q.o[j].p===1)b.classList.add('good');else if(j===k)b.classList.add('bad')});
   cevap.push({p:o?o.p:0,il:o&&!o.p&&!q.not?o.il:null,ref:q.ref,sure:!o});
   const d=q.o.find(x=>x.p===1);let m;
-  if(!o)m='Süre bitti. Anneni aradın, açmadı galiba.';
-  else if(q.ref)m=o.p===1?'İşte bu, belge gerektirmeyen cevap.':o.p?'Fena değil, ama köy kahvesi bunu tartışır.':'Bunu memlekette sesli söyleme.';
-  else if(o.p)m=pick(DOGRU)+(q.not?` ${d.t} ${de(d.il.ad)}.`:'');
-  else if(q.not)m=`${o.t} gayet de sizin ilçeniz. Kaçak olan ${d.t}, o ${de(d.il.ad)}.`;
-  else m=o.il?`O ${in_(o.il.ad)}. ${li(o.il.ad)} hemşehrilerin selam söyledi.`:'Olmadı.';
+  if(!o)m=_('Süre bitti. Anneni aradın, açmadı galiba.','Time is up. You called your mum and she did not answer.');
+  else if(q.ref)m=o.p===1?_('İşte bu, belge gerektirmeyen cevap.','That answer needs no paperwork.'):o.p?_('Fena değil, ama köy kahvesi bunu tartışır.','Not bad, but the village café will debate it.'):_('Bunu memlekette sesli söyleme.','Do not say that out loud back home.');
+  else if(o.p)m=pick(DOGRU)+(q.not?_(` ${d.t} ${de(d.il.ad)}.`,` ${d.t} is in ${d.il.ad}.`):'');
+  else if(q.not)m=_(`${o.t} gayet de sizin ilçeniz. Kaçak olan ${d.t}, o ${de(d.il.ad)}.`,`${o.t} is very much yours. The impostor is ${d.t}, from ${d.il.ad}.`);
+  else m=o.il?_(`O ${in_(o.il.ad)}. ${li(o.il.ad)} hemşehrilerin selam söyledi.`,`That one is ${o.il.ad}. Your people in ${o.il.ad} say hello.`):_('Olmadı.','Nope.');
   $('.say').textContent=m;
-  $('#n').innerHTML=`<button class="go">${i+1<Q.length?'Devam':'Sonucu göster'}</button>`;
+  $('#n').innerHTML=`<button class="go">${i+1<Q.length?_('Devam','Next'):_('Sonucu göster','Show my result')}</button>`;
   $('#n button').onclick=()=>{i++;i<Q.length?sor():sonuc()};$('#n button').focus({preventScroll:true});
 }
 function karisim(){ // toplamı 100 olan yüzdeler
   const n=Q.length,m=new Map(),ekle=(a,v)=>v>0&&m.set(a,(m.get(a)||0)+v);let ana=0;
-  cevap.forEach(c=>{ana+=c.p;const k=1-c.p;ekle(c.sure?'Süresi dolmuş':c.ref?'Büyükşehirde erimiş':c.il?li(c.il.ad):'Ne dediği belirsiz',k)});
+  cevap.forEach(c=>{ana+=c.p;const k=1-c.p;ekle(c.sure?_('Süresi dolmuş','out of time'):c.ref?_('Büyükşehirde erimiş','dissolved in the big city'):c.il?kok(c.il.ad):_('Ne dediği belirsiz','unclear'),k)});
   const a=[['ana',ana],...[...m].sort((x,y)=>y[1]-x[1])].map(([t,v])=>({t,x:v/n*100}));
   a.forEach(r=>r.v=Math.floor(r.x+1e-9));let k=100-a.reduce((s,r)=>s+r.v,0);
   [...a].sort((x,y)=>(y.x-y.v)-(x.x-x.v)).forEach(r=>{if(k>0){r.v++;k--}});
   return a;
 }
 function sonuc(){
-  car(1);const a=karisim(),p=a[0].v,L=li(il.ad),en=a.slice(1).find(r=>C.some(c=>li(c.ad)===r.t));
-  const [bas,alt]=p===100?['Muhtarlığa aday ol.',`Şüphemiz kalmadı. ${il.ad} seni arıyor, anahtarı paspasın altına koymuşlar.`]:
+  car(1);const a=karisim(),p=a[0].v,L=kok(il.ad),en=a.slice(1).find(r=>C.some(c=>kok(c.ad)===r.t));
+  const [bas,alt]=EN?(p===100?['Run for village head.',`No doubt left. ${il.ad} is calling, the key is under the doormat.`]:
+   p>=80?[`You are ${il.ad} through and through.`,'Your chair at the café is ready and the tea is on the house.']:
+   p>=60?['A local on public holidays.','You know the way, but you still ask where the bakery is.']:
+   p>=40?["Maybe on your father's side.",`You came this far because your ID says ${il.ad}. We respect that.`]:
+   p>=20?[`You passed through ${il.ad} by bus.`,'And that was a fifteen-minute rest stop.']:
+   ['You are not from here.',`You have passed the ${il.ad} sign. Keep driving, do not look back.`]):p===100?['Muhtarlığa aday ol.',`Şüphemiz kalmadı. ${il.ad} seni arıyor, anahtarı paspasın altına koymuşlar.`]:
    p>=80?[`Sen basbayağı ${li(il.ad)}sın.`,'Kahvede sandalyen hazır, çayın da parası alınmaz.']:
    p>=60?['Bayramdan bayrama hemşehri.','Yolu biliyorsun ama fırının yerini soruyorsun.']:
    p>=40?['Baba tarafından olabilir.',`Nüfusta ${il.ad} yazıyor diye buraya kadar gelmişsin, takdir ettik.`]:
    p>=20?[`${e_(il.ad)} otobüsle uğramışsın.`,'O da mola yerinde, on beş dakika.']:
    ['Sen buralı değilsin.',`${il.ad} tabelasını geçtin, arkana bakmadan devam et.`];
-  const beyan=`${ad?ad+' ':''}“${L}y${uy(L)}m” ${ad?'dedi':'dedin'}.`,u=uy(L),baslik=p>=80&&p<100?`Sen basbayağı ${L}s${u}n.`:bas;
-  app.innerHTML=`<div class="sign tab ${p<40?'exit':''}" style="--fs:${Math.min(16,96/il.ad.length)}vw"><h1>${il.ad}</h1><div class="pct">%${p}</div><p>${esc(beyan)}<br>Gerçekte %${p} ${L}.</p></div><div class="posts"><i></i><i></i></div>
-  <h2 class="verdict" tabindex="-1" style="margin-top:22px">${baslik}</h2><p style="margin:0">${alt}${en&&p<60?` Soyağacına bir bak, içinden ${en.t} çıkabilir.`:''}</p>
-  ${a.length>1?`<ul class="mix">${a.filter(r=>r.v).map(r=>`<li><b>%${r.v}</b><span>${r.t==='ana'?L:r.t}</span></li>`).join('')}</ul>`:''}
-  <img id="kart" class="kart" alt="Skor görseli: %${p} ${L}" hidden>
-  <div class="row"><button class="go" id="pay">Skorumu paylaş</button><button class="ghost" id="indir">Görseli indir</button><button class="ghost" id="oyun">Oyunu paylaş</button><button class="ghost" id="tek">Tekrar dene</button><button class="ghost" id="bas">Başka memleket</button></div><p class="say" aria-live="polite"></p>`;
+  const beyan=EN?`${ad||'You'} said: “I'm from ${il.ad}.”`:`${ad?ad+' ':''}“${L}y${uy(L)}m” ${ad?'dedi':'dedin'}.`,u=uy(L),baslik=!EN&&p>=80&&p<100?`Sen basbayağı ${L}s${u}n.`:bas;
+  app.innerHTML=`<div class="sign tab ${p<40?'exit':''}" style="--fs:${Math.min(16,96/il.ad.length)}vw"><h1>${il.ad}</h1><div class="pct">${pc(p)}</div><p>${esc(beyan)}<br>${_(`Gerçekte %${p} ${L}.`,`Actually ${p}% ${L}.`)}</p></div><div class="posts"><i></i><i></i></div>
+  <h2 class="verdict" tabindex="-1" style="margin-top:22px">${baslik}</h2><p style="margin:0">${alt}${en&&p<60?_(` Soyağacına bir bak, içinden ${en.t} çıkabilir.`,` Check your family tree, there may be some ${en.t} in it.`):''}</p>
+  ${a.length>1?`<ul class="mix">${a.filter(r=>r.v).map(r=>`<li><b>${pc(r.v)}</b><span>${r.t==='ana'?L:r.t}</span></li>`).join('')}</ul>`:''}
+  <img id="kart" class="kart" alt="${_("Skor görseli","Score image")}: ${pc(p)} ${L}" hidden>
+  <div class="row"><button class="go" id="pay">${_('Skorumu paylaş','Share my score')}</button><button class="ghost" id="indir">${_('Görseli indir','Download the image')}</button><button class="ghost" id="oyun">${_('Oyunu paylaş','Share the game')}</button><button class="ghost" id="tek">${_('Tekrar dene','Try again')}</button><button class="ghost" id="bas">${_('Başka memleket','Another province')}</button></div><p class="say" aria-live="polite"></p>`;
   $('h2').focus({preventScroll:true});$('h2').style.outline='none';scrollTo(0,0);
   $('#tek').onclick=()=>iddia(il);$('#bas').onclick=giris;$('#oyun').onclick=oyunPaylas;
-  const metin=`%${p} ${L} çıktım. Sen gerçekten nerelisin?`,dosya=()=>new File([kart],'nerelisin-skor.png',{type:'image/png'});
+  const metin=_(`%${p} ${L} çıktım. Sen gerçekten nerelisin?`,`I turned out ${p}% ${L}. Where are you really from?`),dosya=()=>new File([kart],'nerelisin-skor.png',{type:'image/png'});
   kart=null;
-  gorsel({p,L,beyan:ad?beyan:beyan.replace('dedin','dedim'),baslik,a}).then(b=>{kart=b;const im=$('#kart');if(im){im.src=URL.createObjectURL(b);im.hidden=false}});
+  gorsel({p,L,beyan:EN?`${ad?ad+' said: ':''}“I'm from ${il.ad}.”`:ad?beyan:beyan.replace('dedin','dedim'),baslik,a}).then(b=>{kart=b;const im=$('#kart');if(im){im.src=URL.createObjectURL(b);im.hidden=false}});
   $('#indir').onclick=()=>{if(!kart)return;const k=document.createElement('a');k.href=URL.createObjectURL(kart);k.download='nerelisin-skor.png';k.click()};
   $('#pay').onclick=()=>paylas(kart&&navigator.canShare?.({files:[dosya()]})?{files:[dosya()],text:metin+' '+OYUN}:{text:metin,url:OYUN});
   kaydet(p);
 }
 async function paylas(d){
   const t=d.url?d.text+' '+d.url:d.text;
-  try{if(navigator.share){await navigator.share(d);return}await navigator.clipboard.writeText(t);$('.say').textContent='Kopyalandı, gruba yapıştır.'}
+  try{if(navigator.share){await navigator.share(d);return}await navigator.clipboard.writeText(t);$('.say').textContent=_('Kopyalandı, gruba yapıştır.','Copied. Paste it in the group chat.')}
   catch(e){if(e.name!=='AbortError')$('.say').textContent=t}
 }
-const oyunPaylas=()=>paylas({text:'Nerelisin? Peki gerçekten oralı mısın? 8 soruda belli oluyor.',url:OYUN});
+const oyunPaylas=()=>paylas({text:_('Nerelisin? Peki gerçekten oralı mısın? 8 soruda belli oluyor.','Which Turkish province are you from, and is it true? 8 questions will tell.'),url:OYUN});
 
 // 1080x1350 skor görseli
 async function gorsel({p,L,beyan,baslik,a}){
@@ -324,10 +344,10 @@ async function gorsel({p,L,beyan,baslik,a}){
   x.strokeStyle='#222';x.lineWidth=14;x.beginPath();x.moveTo(350,870);x.lineTo(350,945);x.moveTo(730,870);x.lineTo(730,945);x.stroke();
   x.beginPath();x.roundRect(110,390,860,480,[60,46,64,42]);x.fillStyle='#fff';x.fill();x.stroke();
   if(p<40){x.save();x.clip();x.strokeStyle='rgba(216,50,42,.55)';x.lineWidth=22;x.beginPath();x.moveTo(110,390);x.lineTo(970,870);x.stroke();x.restore()}
-  yaz(il.ad,515,110,900,760);yaz('%'+p,735,230,900,760);yaz(beyan,820,42,600,780);
+  yaz(il.ad,515,110,900,760);yaz(pc(p),735,230,900,760);yaz(beyan,820,42,600,780);
   yaz(baslik,1030,64,800,940);
-  const r=a.slice(1).filter(k=>k.v).slice(0,3).map(k=>`%${k.v} ${k.t}`);
-  if(r.length)yaz('Kalanı: '+r.join(', '),1100,38,600,940,'#666');
+  const r=a.slice(1).filter(k=>k.v).slice(0,3).map(k=>`${pc(k.v)} ${k.t}`);
+  if(r.length)yaz(_('Kalanı: ','The rest: ')+r.join(', '),1100,38,600,940,'#666');
   x.fillStyle='#000';x.beginPath();x.roundRect(110,1180,860,104,24);x.fill();
   yaz(OYUN.replace(/^https?:\/\/|(index\.html)?$/g,'').replace(/\/$/,''),1247,44,800,800,'#fff');
   return new Promise(o=>c.toBlob(o,'image/png'));
@@ -344,12 +364,13 @@ async function istatistik(){
   try{
     const d=await(await fetch(STAT_URL)).json(),el=$('#stat');if(!el)return;
     const s=d.iller.filter(r=>r.n>0&&C[r.il-1]).sort((x,y)=>y.n-x.n),n=s.reduce((t,r)=>t+r.n,0);if(!n)return;
-    const o=s.reduce((t,r)=>t+r.oral,0),nf=v=>v.toLocaleString('tr-TR');
-    el.innerHTML=`<h2>Memleket sayımı</h2><p><b>${nf(n)}</b> kişi çözdü, <b>%${Math.round(o/n*100)}</b> gerçekten dediği yerli çıktı.</p>
-    <ul class="mix sayim">${s.slice(0,8).map(r=>`<li><b>%${Math.round(r.n/n*100)}</b><span>${li(C[r.il-1].ad)}yım diyor</span><small>gerçekte ortalama %${Math.round(r.top/r.n)}</small></li>`.replace(/yım diyor/,()=>'y'+uy(li(C[r.il-1].ad))+'m diyor')).join('')}</ul>`;
+    const o=s.reduce((t,r)=>t+r.oral,0),nf=v=>v.toLocaleString(EN?'en-GB':'tr-TR');
+    el.innerHTML=`<h2>${_('Memleket sayımı','Hometown census')}</h2><p>${EN?`<b>${nf(n)}</b> ${n>1?'people':'person'} played, <b>${Math.round(o/n*100)}%</b> really were from where they said.`:`<b>${nf(n)}</b> kişi çözdü, <b>%${Math.round(o/n*100)}</b> gerçekten dediği yerli çıktı.`}</p>
+    <ul class="mix sayim">${s.slice(0,8).map(r=>EN?`<li><b>${Math.round(r.n/n*100)}%</b><span>say they are from ${C[r.il-1].ad}</span><small>actual average ${Math.round(r.top/r.n)}%</small></li>`:`<li><b>%${Math.round(r.n/n*100)}</b><span>${li(C[r.il-1].ad)}yım diyor</span><small>gerçekte ortalama %${Math.round(r.top/r.n)}</small></li>`.replace(/yım diyor/,()=>'y'+uy(li(C[r.il-1].ad))+'m diyor')).join('')}</ul>`;
     el.hidden=false;
   }catch(e){}
 }
+$('#dil').textContent=EN?'Türkçe':'English';$('#dil').lang=EN?'tr':'en';$('#dil').onclick=dilDegis;
 giris();
 </script>
 </body>

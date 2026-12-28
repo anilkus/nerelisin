@@ -6,7 +6,7 @@
 
 ## English
 
-Tell the game which Turkish province you are from, answer 8 questions, and find out how much of a local you really are. The name means "Where are you from?" The game itself is in Turkish.
+Tell the game which Turkish province you are from, answer 8 questions, and find out how much of a local you really are. The name means "Where are you from?" The game is in Turkish and English.
 
 **Features**
 
@@ -23,7 +23,7 @@ Tell the game which Turkish province you are from, answer 8 questions, and find 
 
 ## Deutsch
 
-Sag dem Spiel, aus welcher türkischen Provinz du kommst, beantworte 8 Fragen und finde heraus, wie einheimisch du wirklich bist. Der Name bedeutet „Woher kommst du?“. Das Spiel selbst ist auf Türkisch.
+Sag dem Spiel, aus welcher türkischen Provinz du kommst, beantworte 8 Fragen und finde heraus, wie einheimisch du wirklich bist. Der Name bedeutet „Woher kommst du?“. Das Spiel gibt es auf Türkisch und Englisch.
 
 **Funktionen**
 
@@ -40,7 +40,7 @@ Sag dem Spiel, aus welcher türkischen Provinz du kommst, beantworte 8 Fragen un
 
 ## Español
 
-Dile al juego de qué provincia turca eres, responde 8 preguntas y descubre hasta qué punto eres de allí de verdad. El nombre significa «¿De dónde eres?». El juego está en turco.
+Dile al juego de qué provincia turca eres, responde 8 preguntas y descubre hasta qué punto eres de allí de verdad. El nombre significa «¿De dónde eres?». El juego está en turco e inglés.
 
 **Funciones**
 
@@ -57,7 +57,7 @@ Dile al juego de qué provincia turca eres, responde 8 preguntas y descubre hast
 
 ## Türkçe
 
-Memleketini söyle, 8 soruyu cevapla, gerçekten ne kadar oralı olduğunu gör.
+Memleketini söyle, 8 soruyu cevapla, gerçekten ne kadar oralı olduğunu gör. Oyun Türkçe ve İngilizce.
 
 **Özellikler**
 
