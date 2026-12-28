@@ -74,10 +74,11 @@ footer::before{content:"";position:absolute;left:0;right:0;top:46px;height:5px;b
 footer::after{content:"";position:absolute;left:0;right:0;top:61px;height:4px;background:repeating-linear-gradient(90deg,#c9c9c9 0 26px,transparent 26px 50px)}
 #car{position:absolute;top:9px;left:2%;width:68px;transition:left .7s ease;fill:#fff;stroke:var(--ink);stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round}
 @media(prefers-reduced-motion:reduce){#car{transition:none}}
+.dil.sol{right:auto;left:14px;text-decoration:none;color:inherit;display:inline-flex;align-items:center}.dil.sol:hover{color:#fff}
 </style>
 </head>
 <body>
-<button class="dil" id="dil"></button>
+<a class="dil sol" href="https://anilkus.github.io/anilapps/">← Anıl Apps</a><button class="dil" id="dil"></button>
 <main id="app"></main>
 <footer aria-hidden="true"><svg id="car" viewBox="0 0 68 40"><path d="M5 30c-2-9 0-12 9-13 5-8 7-9 16-9 11 0 13 1 19 9 11 1 14 4 13 13z"/><path d="M31 9v8M17 17h31" fill="none"/><path d="M21 7c0-5 20-5 20 0z"/><circle cx="19" cy="31" r="6"/><circle cx="49" cy="31" r="6"/></svg></footer>
 <script>
