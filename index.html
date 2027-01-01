@@ -86,92 +86,92 @@ footer::after{content:"";position:absolute;left:0;right:0;top:61px;height:4px;ba
 <main id="app"></main>
 <footer aria-hidden="true"><svg id="car" viewBox="0 0 68 40"><path d="M5 30c-2-9 0-12 9-13 5-8 7-9 16-9 11 0 13 1 19 9 11 1 14 4 13 13z"/><path d="M31 9v8M17 17h31" fill="none"/><path d="M21 7c0-5 20-5 20 0z"/><circle cx="19" cy="31" r="6"/><circle cx="49" cy="31" r="6"/></svg></footer>
 <script>
-// plaka|il|bölge|ilçeler|lezzetler|yerler  (birden çok ilde bulunan ilçe adları bilerek yok)
-const RAW=`1|Adana|Ak|Ceyhan,Kozan,Karataş,Pozantı|Şırdan,Bici bici|Varda Köprüsü,Yılankale
-2|Adıyaman|Gü|Kahta,Besni,Gerger,Samsat|Çiğ köfte,Hıtap|Nemrut Dağı heykelleri,Cendere Köprüsü
-3|Afyonkarahisar|Eg|Sandıklı,Dinar,Bolvadin,Emirdağ|Kaymaklı ekmek kadayıfı,Haşhaşlı bükme|Ayazini,Emre Gölü
-4|Ağrı|Do|Doğubayazıt,Patnos,Eleşkirt,Diyadin|Abdigör köftesi,Gosteberg|İshak Paşa Sarayı,Balık Gölü
-5|Amasya|Ka|Merzifon,Suluova,Taşova,Gümüşhacıköy|Misket elması,Baklalı dolma|Borabay Gölü,Ferhat Su Kanalı
-6|Ankara|İç|Polatlı,Beypazarı,Haymana,Nallıhan|Beypazarı kurusu,Aspava usulü bol ikramlı dürüm|Hamamönü,Kuğulu Park
-7|Antalya|Ak|Manavgat,Alanya,Kaş,Serik|Tahinli piyaz,Hibeş|Düden Şelalesi,Olympos
-8|Artvin|Ka|Hopa,Arhavi,Yusufeli,Şavşat|Puçuko,Laz böreği|Borçka Karagöl,Kafkasör Yaylası
-9|Aydın|Eg|Kuşadası,Didim,Söke,Nazilli|Çöp şiş,Kuru incir|Afrodisias,Güvercinada
-10|Balıkesir|Ma|Ayvalık,Bandırma,Burhaniye,Susurluk|Höşmerim,Bol köpüklü ayran ve tost|Cunda Adası,Şeytan Sofrası
-11|Bilecik|Ma|Bozüyük,Söğüt,Osmaneli,Gölpazarı|Ayva lokumu,Nohutlu mantı|Ertuğrul Gazi Türbesi,Şeyh Edebali Türbesi
-12|Bingöl|Do|Genç,Solhan,Karlıova,Kiğı|Mastuva,Sorina pel|Yüzen Adalar,Hesarek Kayak Merkezi
-13|Bitlis|Do|Tatvan,Ahlat,Adilcevaz,Hizan|Büryan,Avşor|Nemrut Krater Gölü,Ahlat Selçuklu Mezarlığı
-14|Bolu|Ka|Gerede,Mengen,Mudurnu,Göynük|Kaşık sapı,Saray helvası|Abant Gölü,Yedigöller
-15|Burdur|Ak|Bucak,Gölhisar,Tefenni,Yeşilova|Ceviz ezmesi,Kabak helvası|Salda Gölü,Sagalassos
-16|Bursa|Ma|İnegöl,Gemlik,Mudanya,İznik|İskender,Kestane şekeri|Uludağ,Cumalıkızık
-17|Çanakkale|Ma|Gelibolu,Ezine,Biga,Bozcaada|Peynir helvası,Ezine peyniri|Truva,Assos
-18|Çankırı|İç|Ilgaz,Çerkeş,Kurşunlu,Şabanözü|Yaren güveci,Yumurta tatlısı|Taş Mescit,Yeraltı Tuz Şehri
-19|Çorum|Ka|Sungurlu,Osmancık,Alaca,İskilip|Leblebi,İskilip dolması|Hattuşa,İncesu Kanyonu
-20|Denizli|Eg|Çivril,Acıpayam,Tavas,Buldan|Elle yenen tandır kebabı,Zafer gazozu|Pamukkale travertenleri,Laodikeia
-21|Diyarbakır|Gü|Ergani,Silvan,Lice,Çermik|Kaburga dolması,Burma kadayıf|On Gözlü Köprü,Hevsel Bahçeleri
-22|Edirne|Ma|Keşan,Uzunköprü,İpsala,Enez|Tava ciğeri,Badem ezmesi|Kırkpınar Er Meydanı,Meriç Köprüsü
-23|Elazığ|Do|Keban,Palu,Karakoçan,Maden|Orcik,Harput köftesi|Harput Kalesi,Hazar Gölü
-24|Erzincan|Do|Kemaliye,Tercan,Üzümlü,Refahiye|Tulum peyniri,Cimin üzümü|Girlevik Şelalesi,Karanlık Kanyon
-25|Erzurum|Do|Oltu,Hınıs,Pasinler,Horasan|Cağ kebabı,Kadayıf dolması|Palandöken,Tortum Şelalesi
-26|Eskişehir|İç|Sivrihisar,Mihalıççık,Seyitgazi,Çifteler|Çibörek,Met helvası|Odunpazarı Evleri,Porsuk Çayı
-27|Gaziantep|Gü|Nizip,İslahiye,Nurdağı,Araban|Beyran,Katmer|Zeugma,Rumkale
-28|Giresun|Ka|Bulancak,Tirebolu,Görele,Espiye|Görele dondurması,Isırgan çorbası|Kümbet Yaylası,Mavi Göl
-29|Gümüşhane|Ka|Kelkit,Torul,Şiran,Köse|Pestil ve köme,Siron|Karaca Mağarası,Santa Harabeleri
-30|Hakkari|Do|Yüksekova,Şemdinli,Çukurca,Derecik|Doleme,Şemdinli balı|Cilo Dağları,Berçelan Yaylası
-31|Hatay|Ak|İskenderun,Dörtyol,Samandağ,Reyhanlı|Künefe,Tepsi kebabı|Titus Tüneli,Harbiye Şelalesi
-32|Isparta|Ak|Eğirdir,Yalvaç,Senirkent,Gelendost|Kabune pilavı,Gül reçeli|Eğirdir Gölü,Kovada Gölü
-33|Mersin|Ak|Tarsus,Erdemli,Silifke,Anamur|Tantuni,Cezerye|Kızkalesi,Cennet ve Cehennem Obrukları
-34|İstanbul|Ma|Kadıköy,Üsküdar,Beşiktaş,Silivri|Islak hamburger,Sultanahmet köftesi|Galata Kulesi,Kız Kulesi
-35|İzmir|Eg|Bornova,Karşıyaka,Urla,Ödemiş|Boyoz,Kumru|Kemeraltı,Efes
-36|Kars|Do|Sarıkamış,Kağızman,Digor,Selim|Gravyer peyniri,Kaz eti|Ani Harabeleri,Katerina Köşkü
-37|Kastamonu|Ka|Tosya,İnebolu,Cide,Taşköprü|Çekme helva,Banduma|Valla Kanyonu,Horma Kanyonu
-38|Kayseri|İç|Develi,Talas,Melikgazi,Yahyalı|Pastırma,Yağlama|Erciyes,Kapuzbaşı Şelaleleri
-39|Kırklareli|Ma|Lüleburgaz,Babaeski,Vize,Demirköy|Hardaliye,Oğlak çevirme|İğneada Longozu,Dupnisa Mağarası
-40|Kırşehir|İç|Kaman,Mucur,Çiçekdağı,Akpınar|Çullama,Kaman cevizi|Cacabey Medresesi,Seyfe Gölü
-41|Kocaeli|Ma|Gebze,Gölcük,Körfez,Kandıra|Pişmaniye,Kandıra yoğurdu|Kartepe,Ormanya
-42|Konya|İç|Akşehir,Beyşehir,Seydişehir,Cihanbeyli|Etli ekmek,Fırın kebabı|Mevlana Müzesi,Çatalhöyük
-43|Kütahya|Eg|Tavşanlı,Simav,Gediz,Domaniç|Cimcik,Sıkıcık çorbası|Aizanoi,Murat Dağı
-44|Malatya|Do|Darende,Akçadağ,Doğanşehir,Arapgir|Kuru kayısı,Kağıt kebabı|Arslantepe,Levent Vadisi
-45|Manisa|Eg|Akhisar,Turgutlu,Salihli,Soma|Mesir macunu,Odun köfte|Spil Dağı,Sardes
-46|Kahramanmaraş|Ak|Elbistan,Afşin,Göksun,Pazarcık|Dövme dondurma,Tarhana cipsi|Başkonuş Yaylası,Germanicia
-47|Mardin|Gü|Midyat,Kızıltepe,Nusaybin,Savur|Sembusek,İkbebet|Deyrulzafaran Manastırı,Dara Antik Kenti
-48|Muğla|Eg|Bodrum,Marmaris,Fethiye,Datça|Çökertme kebabı,Çam balı|Ölüdeniz,Kaunos
-49|Muş|Do|Malazgirt,Bulanık,Varto,Hasköy|Hez dolması,Çorti aşı|Murat Köprüsü,Hamurpet Gölü
-50|Nevşehir|İç|Ürgüp,Avanos,Derinkuyu,Hacıbektaş|Testi kebabı,Çömlekte kuru fasulye|Göreme,Uçhisar Kalesi
-51|Niğde|İç|Bor,Çamardı,Ulukışla,Altunhisar|Ditme,Mazaklı köfte|Gümüşler Manastırı,Çiniligöl
-52|Ordu|Ka|Ünye,Fatsa,Perşembe,Gölköy|Melocan kavurması,Sakarca kavurması|Boztepe,Yason Burnu
-53|Rize|Ka|Çayeli,Ardeşen,Fındıklı,Çamlıhemşin|Muhlama,Enişte lokumu|Ayder Yaylası,Zilkale
-54|Sakarya|Ma|Akyazı,Hendek,Karasu,Sapanca|Islama köfte,Dartılı keşkek|Acarlar Longozu,Poyrazlar Gölü
-55|Samsun|Ka|Bafra,Çarşamba,Terme,Vezirköprü|Bafra pidesi,Kaz tiridi|Bandırma Vapuru Müzesi,Kızılırmak Deltası
-56|Siirt|Gü|Kurtalan,Pervari,Eruh,Baykan|Perde pilavı,Pervari balı|Veysel Karani Türbesi,Botan Vadisi
-57|Sinop|Ka|Boyabat,Gerze,Ayancık,Türkeli|Nokul,Yarısı cevizli mantı|Hamsilos Koyu,Erfelek Şelaleleri
-58|Sivas|İç|Şarkışla,Zara,Divriği,Suşehri|Madımak,Peskütan çorbası|Divriği Ulu Camii,Balıklı Kaplıca
-59|Tekirdağ|Ma|Çorlu,Çerkezköy,Malkara,Şarköy|Hayrabolu tatlısı,Yapıncak üzümü|Rakoczi Müzesi,Uçmakdere
-60|Tokat|Ka|Turhal,Niksar,Erbaa,Zile|Bat,Zile pekmezi|Ballıca Mağarası,Sebastopolis
-61|Trabzon|Ka|Akçaabat,Of,Sürmene,Maçka|Akçaabat köftesi,Vakfıkebir ekmeği|Sümela Manastırı,Uzungöl
-62|Tunceli|Do|Pertek,Hozat,Mazgirt,Pülümür|Zerefet,Dağ sarımsağı|Munzur Gözeleri,Düzgün Baba
-63|Şanlıurfa|Gü|Siverek,Birecik,Halfeti,Viranşehir|Şıllık tatlısı,İsot|Göbeklitepe,Balıklıgöl
-64|Uşak|Eg|Eşme,Banaz,Sivaslı,Karahallı|Alacatene,Döndürme|Ulubey Kanyonu,Blaundus
-65|Van|Do|Erciş,Gevaş,Başkale,Muradiye|Otlu peynir,Murtuğa|Akdamar Adası,Muradiye Şelalesi
-66|Yozgat|İç|Boğazlıyan,Sorgun,Akdağmadeni,Yerköy|Testi kebabı,Parmak çörek|Sarıkaya Roma Hamamı,Kerkenes Harabeleri
-67|Zonguldak|Ka|Çaycuma,Devrek,Alaplı,Gökçebey|Devrek simidi,Osmanlı çileği|Gökgöl Mağarası,Cehennemağzı Mağaraları
-68|Aksaray|İç|Güzelyurt,Eskil,Ağaçören,Gülağaç|Bamya çorbası|Ihlara Vadisi,Sultanhanı Kervansarayı
-69|Bayburt|Ka|Aydıntepe,Demirözü|Lor dolması,Galacoş|Baksı Müzesi,Aydıntepe Yeraltı Şehri
-70|Karaman|İç|Ermenek,Ayrancı,Sarıveliler,Başyayla|Divle obruk peyniri,Calla|Binbir Kilise,Manazan Mağaraları
-71|Kırıkkale|İç|Keskin,Delice,Sulakyurt,Bahşılı|Keskin tavası|Çeşnigir Köprüsü,Silah Sanayi Müzesi
-72|Batman|Gü|Hasankeyf,Kozluk,Sason,Beşiri|Sason çileği,Şam böreği|Malabadi Köprüsü,Hasankeyf Kalesi
-73|Şırnak|Gü|Cizre,Silopi,İdil,Uludere|Suryaz,Kutlık|Cudi Dağı,Kırmızı Medrese
-74|Bartın|Ka|Amasra,Kurucaşile,Ulus|Pumpum çorbası,Amasra salatası|Kuşkayası Yol Anıtı,Güzelcehisar Lav Sütunları
-75|Ardahan|Do|Çıldır,Göle,Posof,Hanak|Göle kaşarı,Kaz eti|Çıldır Gölü,Şeytan Kalesi
-76|Iğdır|Do|Tuzluca,Aralık,Karakoyunlu|Bozbaş,Taş köfte|Ejder Kervansarayı,Tuzluca Tuz Mağaraları
-77|Yalova|Ma|Çınarcık,Termal,Armutlu,Altınova||Yürüyen Köşk,Sudüşen Şelalesi,Delmece Yaylası
-78|Karabük|Ka|Safranbolu,Eskipazar,Eflani|Safranlı lokum,Peruhi|Yörük Köyü,İncekaya Su Kemeri
-79|Kilis|Gü|Elbeyli,Musabeyli,Polateli|Cennet çamuru,Kübbülmüşviyye|Ravanda Kalesi,Oylum Höyük
-80|Osmaniye|Ak|Kadirli,Düziçi,Bahçe,Toprakkale|Yer fıstığı,Tirşik|Karatepe-Aslantaş,Kastabala
-81|Düzce|Ka|Akçakoca,Yığılca,Gölyaka,Cumayeri|Mancarlı pide|Güzeldere Şelalesi,Efteni Gölü,Fakıllı Mağarası`;
+// plaka|il|bölge|ilçeler|lezzetler|yerler|memleket gururu (türkçe=ingilizce)|alan kodu|komşu iller|dibindeki ama komşu sayılmayan iller|ilçe sayısı
+const RAW=`1|Adana|Ak|Aladağ,Ceyhan,Feke,Karaisalı,Karataş,Kozan,Pozantı,Saimbeyli,Sarıçam,Seyhan,Tufanbeyli,Yumurtalık,Yüreğir,Çukurova,İmamoğlu|Şırdan,Bici bici,Karakuş tatlısı,Analı kızlı|Varda Köprüsü,Yılankale,Anavarza,Kapıkaya Kanyonu,Kazancılar Çarşısı|Portakal Çiçeği Karnavalı=Orange Blossom Carnival;Altın Koza Film Festivali=Golden Boll Film Festival;Beyaz altın pamuk=Cotton, the “white gold”|322|31,46,38,33,51,80||15
+2|Adıyaman|Gü|Besni,Gerger,Gölbaşı,Kahta,Samsat,Sincik,Tut,Çelikhan|Çiğ köfte,Hıtap,Besni üzümü|Nemrut Dağı heykelleri,Cendere Köprüsü,Perre Antik Kenti,Arsemeia,Karakuş Tümülüsü|Kommagene Krallığı=The Kingdom of Commagene;Dağın tepesindeki dev tanrı heykelleri=Giant stone gods on a mountaintop|416|21,27,46,44,63||9
+3|Afyonkarahisar|Eg|Bayat,Başmakçı,Bolvadin,Dazkırı,Dinar,Emirdağ,Evciler,Hocalar,Kızılören,Sandıklı,Sinanpaşa,Sultandağı,Çay,Çobanlar,İhsaniye,İscehisar,Şuhut|Kaymaklı ekmek kadayıfı,Haşhaşlı bükme,Ağzıaçık,Keşli çörek|Ayazini,Emre Gölü,Frig Vadisi,Hüdai Kaplıcaları,Zafer Müzesi|Kocatepe ve Büyük Taarruz=Kocatepe and the Great Offensive of 1922;İscehisar mermeri=İscehisar marble|272|15,20,26,32,42,43,64||18
+4|Ağrı|Do|Diyadin,Doğubayazıt,Eleşkirt,Hamur,Patnos,Taşlıçay,Tutak|Abdigör köftesi,Gosteberg,Selekeli|İshak Paşa Sarayı,Balık Gölü,Diyadin Kanyonu,Ahmed-i Hani Türbesi,Meteor Çukuru|Nuh'un gemisinin arandığı dağ=The mountain where people look for Noah's Ark;Gürbulak Sınır Kapısı=Gürbulak border gate to Iran|472|13,25,76,36,49,65||8
+5|Amasya|Ka|Göynücek,Gümüşhacıköy,Hamamözü,Merzifon,Suluova,Taşova|Misket elması,Baklalı dolma,Çiçek bamyası,Cevizli çörek|Borabay Gölü,Ferhat Su Kanalı,Kral Kaya Mezarları,Yalıboyu Evleri,Hazeranlar Konağı|Ferhat ile Şirin=The legend of Ferhat and Şirin;Şehzadelerin yetiştiği şehir=The city where Ottoman princes trained;Coğrafyacı Strabon=Strabo the geographer|358|19,55,60,66||7
+6|Ankara|İç|Akyurt,Altındağ,Ayaş,Bala,Beypazarı,Elmadağ,Etimesgut,Evren,Gölbaşı,Güdül,Haymana,Kahramankazan,Kalecik,Keçiören,Kızılcahamam,Mamak,Nallıhan,Polatlı,Pursaklar,Sincan,Yenimahalle,Çamlıdere,Çankaya,Çubuk,Şereflikoçhisar|Beypazarı kurusu,Aspava usulü bol ikramlı dürüm,Ayaş domatesi,Çubuk turşusu,Kalecik Karası üzümü|Hamamönü,Kuğulu Park,Anadolu Medeniyetleri Müzesi,Gordion,Atakule,Eymir Gölü|Tiftik keçisi=Mohair goats;Seğmenler=The Seğmen dancers;Misket havası=The “Misket” folk dance|312|68,14,18,26,71,40,42||25
+7|Antalya|Ak|Akseki,Aksu,Alanya,Demre,Döşemealtı,Elmalı,Finike,Gazipaşa,Gündoğmuş,Kaş,Kemer,Kepez,Konyaaltı,Korkuteli,Kumluca,Manavgat,Muratpaşa,Serik,İbradı|Tahinli piyaz,Hibeş,Turunç reçeli,Finike portakalı,Serpme börek|Düden Şelalesi,Olympos,Aspendos,Perge,Kaleiçi,Köprülü Kanyon|Altın Portakal Film Festivali=Golden Orange Film Festival;Noel Baba=Santa Claus (St Nicholas);Yörük göçleri=Yörük nomad migrations|242|15,32,70,42,33,48||19
+8|Artvin|Ka|Ardanuç,Arhavi,Borçka,Hopa,Kemalpaşa,Murgul,Yusufeli,Şavşat|Puçuko,Laz böreği,Silor,Macahel balı|Borçka Karagöl,Kafkasör Yaylası,Cehennem Deresi Kanyonu,Mençuna Şelalesi,Şavşat Karagöl|Atabarı=The Atabarı dance;Kafkasör boğa güreşleri=Kafkasör bull wrestling;Deriner Barajı=Deriner Dam|466|75,25,53||9
+9|Aydın|Eg|Bozdoğan,Buharkent,Didim,Efeler,Germencik,Karacasu,Karpuzlu,Koçarlı,Kuyucak,Kuşadası,Köşk,Nazilli,Sultanhisar,Söke,Yenipazar,Çine,İncirliova|Çöp şiş,Kuru incir,Çine köftesi,Memecik zeytini|Afrodisias,Güvercinada,Dilek Yarımadası,Milet,Priene|Yörük Ali Efe=The folk hero Yörük Ali Efe;Filozof Thales=Thales the philosopher;Dünyaya incir yedirmek=Feeding figs to the world|256|20,35,45,48||17
+10|Balıkesir|Ma|Altıeylül,Ayvalık,Balya,Bandırma,Bigadiç,Burhaniye,Dursunbey,Edremit,Erdek,Gömeç,Gönen,Havran,Karesi,Kepsut,Manyas,Marmara,Savaştepe,Susurluk,Sındırgı,İvrindi|Höşmerim,Bol köpüklü ayran ve tost,Edremit zeytini,Kirli hanım peyniri,Saçaklı mantı|Cunda Adası,Şeytan Sofrası,Manyas Kuş Cenneti,Kapıdağ Yarımadası,Avşa Adası|Sarıkız efsanesi=The Sarıkız legend;Yağcıbedir halısı=Yağcıbedir carpets;Kurtdereli Mehmet Pehlivan=The wrestler Kurtdereli Mehmet|266|16,17,35,43,45|34,59|20
+11|Bilecik|Ma|Bozüyük,Gölpazarı,Osmaneli,Pazaryeri,Söğüt,Yenipazar,İnhisar|Ayva lokumu,Nohutlu mantı,Büzme tatlısı,Bıldırcın kebabı|Ertuğrul Gazi Türbesi,Şeyh Edebali Türbesi,Pelitözü Göleti,Harmankaya Kanyonu,Metristepe Anıtı|Osmanlı Beyliği'nin doğduğu yer=The birthplace of the Ottoman state;Ertuğrul Gazi'yi Anma Şenlikleri=The Ertuğrul Gazi festival|228|14,16,26,43,54|41|8
+12|Bingöl|Do|Adaklı,Genç,Karlıova,Kiğı,Solhan,Yayladere,Yedisu|Mastuva,Sorina pel,Gömme,Keldoş|Yüzen Adalar,Hesarek Kayak Merkezi,Çır Şelalesi,Zağ Mağaraları,Kös Kaplıcaları|Kartal oyunu=The eagle dance;Karlıova'da güneşin doğuşu=Sunrise at Karlıova|426|21,23,24,25,49,62||8
+13|Bitlis|Do|Adilcevaz,Ahlat,Güroymak,Hizan,Mutki,Tatvan|Büryan,Avşor,Glorik,Adilcevaz cevizi|Nemrut Krater Gölü,Ahlat Selçuklu Mezarlığı,Süphan Dağı,İhlasiye Medresesi,El Aman Hanı|Ceviz baston=Walnut walking sticks;Beş minare türküsü=The folk song about five minarets|434|4,72,49,56,65|21|7
+14|Bolu|Ka|Dörtdivan,Gerede,Göynük,Kıbrıscık,Mengen,Mudurnu,Seben,Yeniçağa|Kaşık sapı,Saray helvası,Kedi batmaz,Mengen pilavı|Abant Gölü,Yedigöller,Gölcük Tabiat Parkı,Kartalkaya,Mudurnu Evleri,Akşemseddin Türbesi|Köroğlu=The folk hero Köroğlu;Saraya aşçı yetiştirmek=Training cooks for the palace|374|6,11,18,81,26,78,54,67||9
+15|Burdur|Ak|Altınyayla,Ağlasun,Bucak,Gölhisar,Karamanlı,Kemer,Tefenni,Yeşilova,Çavdır,Çeltikçi|Ceviz ezmesi,Kabak helvası,Bucak salebi|Salda Gölü,Sagalassos,İnsuyu Mağarası,Kibyra,Hacılar Höyük|Sipsi=The sipsi, a tiny reed pipe;Teke yöresi zeybekleri=The zeybek dances of the Teke region|248|3,7,20,32,48||11
+16|Bursa|Ma|Büyükorhan,Gemlik,Gürsu,Harmancık,Karacabey,Keles,Kestel,Mudanya,Mustafakemalpaşa,Nilüfer,Orhaneli,Orhangazi,Osmangazi,Yenişehir,Yıldırım,İnegöl,İznik|İskender,Kestane şekeri,Cantık,Pideli köfte,Tahinli pide|Uludağ,Cumalıkızık,Yeşil Türbe,Koza Han,Gölyazı,Oylat Kaplıcaları|Hacivat ile Karagöz=The shadow puppets Hacivat and Karagöz;İznik çinisi=İznik tiles;Kılıç kalkan oyunu=The sword and shield dance|224|10,11,41,43,77|54,34,59|17
+17|Çanakkale|Ma|Ayvacık,Bayramiç,Biga,Bozcaada,Eceabat,Ezine,Gelibolu,Gökçeada,Lapseki,Yenice,Çan|Peynir helvası,Ezine peyniri,Bayramiç beyazı,Domates reçeli|Truva,Assos,Şehitler Abidesi,Kilitbahir Kalesi|Seyit Onbaşı=Corporal Seyit;Piri Reis=The mapmaker Piri Reis;Tahta At=The Wooden Horse|286|10,22,59||12
+18|Çankırı|İç|Atkaracalar,Bayramören,Eldivan,Ilgaz,Korgun,Kurşunlu,Kızılırmak,Orta,Yapraklı,Çerkeş,Şabanözü|Yaren güveci,Yumurta tatlısı,Pıhtı,Hameyli tatlısı,Kesme kadayıf|Taş Mescit,Yeraltı Tuz Şehri,Yıldıztepe Kayak Merkezi,Sakaeli Kaya Mezarları|Yaran sohbetleri=Yaran gatherings;Kaya tuzu=Rock salt|376|6,14,19,78,37,71||12
+19|Çorum|Ka|Alaca,Bayat,Boğazkale,Dodurga,Kargı,Laçin,Mecitözü,Ortaköy,Osmancık,Oğuzlar,Sungurlu,Uğurludağ,İskilip|Leblebi,İskilip dolması,Osmancık pirinci,Kargı tulum peyniri|Hattuşa,İncesu Kanyonu,Alacahöyük,Şapinuva,Obruk Barajı|Hititlerin başkenti=The capital of the Hittites;Kadeş Antlaşması tabletleri=The Kadesh treaty tablets|364|5,18,37,71,55,57,66|40|14
+20|Denizli|Eg|Acıpayam,Babadağ,Baklan,Bekilli,Beyağaç,Bozkurt,Buldan,Güney,Honaz,Kale,Merkezefendi,Pamukkale,Sarayköy,Serinhisar,Tavas,Çal,Çameli,Çardak,Çivril|Elle yenen tandır kebabı,Zafer gazozu,Kale biberi,Serinhisar leblebisi,Tavas baklavası|Pamukkale travertenleri,Laodikeia,Hierapolis,Kaklık Mağarası,Tripolis,Honaz Dağı|Uzun uzun öten horoz=The rooster with the very long crow;Buldan bezi=Buldan cloth;Özay Gönlüm=The folk singer Özay Gönlüm|258|3,9,15,45,48,64||19
+21|Diyarbakır|Gü|Bağlar,Bismil,Dicle,Ergani,Eğil,Hani,Hazro,Kayapınar,Kocaköy,Kulp,Lice,Silvan,Sur,Yenişehir,Çermik,Çüngüş,Çınar|Kaburga dolması,Burma kadayıf,Meftune,Örgü peyniri|On Gözlü Köprü,Hevsel Bahçeleri,Hasan Paşa Hanı,Zerzevan Kalesi,Dört Ayaklı Minare|Kilometrelerce bazalt sur=Miles of black basalt walls;Çocuk boyunda karpuz=Watermelons the size of a child;Cahit Sıtkı Tarancı=The poet Cahit Sıtkı Tarancı|412|2,72,12,23,44,47,49,63|13|17
+22|Edirne|Ma|Enez,Havsa,Keşan,Lalapaşa,Meriç,Süloğlu,Uzunköprü,İpsala|Tava ciğeri,Badem ezmesi,Deva-i misk helvası,İpsala pirinci|Kırkpınar Er Meydanı,Meriç Köprüsü,Selimiye Camii,Karaağaç,II. Bayezid Külliyesi|Meyve kokulu sabun=Fruit-shaped soaps;Aynalı süpürge=Mirrored brooms;Yağlı güreş ağalığı=Being the patron of oil wrestling|284|17,39,59||9
+23|Elazığ|Do|Alacakaya,Arıcak,Ağın,Baskil,Karakoçan,Keban,Kovancılar,Maden,Palu,Sivrice|Orcik,Harput köftesi,Taş ekmeği,Öküzgözü üzümü,Sırın|Harput Kalesi,Hazar Gölü,Buzluk Mağarası,Palu Kalesi,Keban Barajı|Çayda Çıra=The candle dance Çayda Çıra;Gakkoş lafı=Calling everyone “gakkoş”;Kürsübaşı geceleri=Kürsübaşı music nights|424|12,21,24,44,62||11
+24|Erzincan|Do|Kemah,Kemaliye,Otlukbeli,Refahiye,Tercan,Çayırlı,Üzümlü,İliç|Tulum peyniri,Cimin üzümü,Kemah tuzu,Lök|Girlevik Şelalesi,Karanlık Kanyon,Kemah Kalesi,Ergan Dağı,Altıntepe,Mama Hatun Kervansarayı|Eğin türküleri=The folk songs of Eğin;Terzi Baba=The saint Terzi Baba|446|69,12,23,25,28,29,44,58,62||9
+25|Erzurum|Do|Aziziye,Aşkale,Horasan,Hınıs,Karayazı,Karaçoban,Köprüköy,Narman,Oltu,Olur,Palandöken,Pasinler,Pazaryolu,Tekman,Tortum,Uzundere,Yakutiye,Çat,İspir,Şenkaya|Cağ kebabı,Kadayıf dolması,Civil peyniri,Ekşili dolma,Hasankale lavaşı|Tortum Şelalesi,Yakutiye Medresesi,Üç Kümbetler,Narman Peri Bacaları|Oltu taşı=Oltu stone (black amber);Nene Hatun=The heroine Nene Hatun;Dadaşlık=Being a “dadaş”|442|4,75,8,69,12,24,36,49,53|61,62|20
+26|Eskişehir|İç|Alpu,Beylikova,Günyüzü,Han,Mahmudiye,Mihalgazi,Mihalıççık,Odunpazarı,Sarıcakaya,Seyitgazi,Sivrihisar,Tepebaşı,Çifteler,İnönü|Çibörek,Met helvası,Balaban kebabı,Kalabak suyu|Odunpazarı Evleri,Porsuk Çayı,Sazova Parkı,Yazılıkaya Midas Anıtı,Pessinus,Seyit Battal Gazi Külliyesi|Lületaşı=Meerschaum;Devrim arabası=The Devrim car of 1961;Şehrin ortasında gondol=Gondolas in the middle of town|222|3,6,11,14,42,43||14
+27|Gaziantep|Gü|Araban,Karkamış,Nizip,Nurdağı,Oğuzeli,Yavuzeli,İslahiye,Şahinbey,Şehitkamil|Beyran,Katmer,Yuvalama,Nohut dürümü,Menengiç kahvesi,Ali nazik|Zeugma,Rumkale,Yesemek,Bakırcılar Çarşısı,Karkamış Antik Kenti|Çingene Kızı mozaiği=The Gypsy Girl mosaic;Kutnu kumaşı=Kutnu cloth;Şahin Bey=The hero Şahin Bey|342|2,31,46,79,80,63||9
+28|Giresun|Ka|Alucra,Bulancak,Dereli,Doğankent,Espiye,Eynesil,Görele,Güce,Keşap,Piraziz,Tirebolu,Yağlıdere,Çamoluk,Çanakçı,Şebinkarahisar|Görele dondurması,Isırgan çorbası,Çalı çileği,Taflan kavurması|Kümbet Yaylası,Mavi Göl,Kuzalan Şelalesi,Göksu Travertenleri,Bektaş Yaylası|Kirazın dünyaya yayıldığı yer=Where cherries set out for the world;Aksu Şenlikleri=The Aksu Festival|454|24,29,52,58,61||16
+29|Gümüşhane|Ka|Kelkit,Köse,Kürtün,Torul,Şiran|Pestil ve köme,Siron,Gendime çorbası,Evelik dolması|Karaca Mağarası,Santa Harabeleri,Tomara Şelalesi,Limni Gölü,Krom Vadisi,Artabel Gölleri|Kuşburnu=Rosehip;Zigana Geçidi=The Zigana Pass|456|69,24,28,61||6
+30|Hakkari|Do|Derecik,Yüksekova,Çukurca,Şemdinli|Doleme,Şemdinli balı,Kepaye,Gulol,Doğaba,Lalapet|Cilo Dağları,Berçelan Yaylası,Meydan Medresesi,Zap Vadisi,Sat Buzul Gölleri|Ters lale=The upside-down tulip;Taş steller=Carved stone stelae|438|73,65||5
+31|Hatay|Ak|Altınözü,Antakya,Arsuz,Belen,Defne,Dörtyol,Erzin,Hassa,Kumlu,Kırıkhan,Payas,Reyhanlı,Samandağ,Yayladağı,İskenderun|Künefe,Tepsi kebabı,Oruk,Zahter salatası,Kömbe|Titus Tüneli,Harbiye Şelalesi,St. Pierre Kilisesi,Vakıflı Köyü,Beşikli Mağara,Bakras Kalesi|Defne sabunu=Laurel soap;Apollon'dan kaçan Defne=Daphne fleeing Apollo;Musa Ağacı=The Tree of Moses|326|1,27,80|79|15
+32|Isparta|Ak|Aksu,Atabey,Eğirdir,Gelendost,Gönen,Keçiborlu,Senirkent,Sütçüler,Uluborlu,Yalvaç,Yenişarbademli,Şarkikaraağaç|Kabune pilavı,Gül reçeli,Banak,Gül lokumu|Eğirdir Gölü,Kovada Gölü,Yazılı Kanyon,Davraz,Zindan Mağarası,Pisidia Antiokheia|Gül yağı=Rose oil;Lavanta Kokulu Köy=The lavender village|246|3,7,15,42||13
+33|Mersin|Ak|Akdeniz,Anamur,Aydıncık,Bozyazı,Erdemli,Gülnar,Mezitli,Mut,Silifke,Tarsus,Toroslar,Yenişehir,Çamlıyayla|Tantuni,Cezerye,Kerebiç,Batırık,Anamur muzu|Kızkalesi,Cennet ve Cehennem Obrukları,Kanlıdivane,Mamure Kalesi,Uzuncaburç,Alahan Manastırı|Aziz Pavlus'un memleketi=The home town of St Paul;Şahmeran'ın hamamı=The bath of Şahmeran;Silifke'nin yoğurdu=The song about Silifke's yoghurt|324|1,7,70,42,51||13
+34|İstanbul|Ma|Adalar,Arnavutköy,Ataşehir,Avcılar,Bahçelievler,Bakırköy,Bayrampaşa,Bağcılar,Başakşehir,Beykoz,Beylikdüzü,Beyoğlu,Beşiktaş,Büyükçekmece,Esenler,Esenyurt,Eyüpsultan,Fatih,Gaziosmanpaşa,Güngören,Kadıköy,Kartal,Kağıthane,Küçükçekmece,Maltepe,Pendik,Sancaktepe,Sarıyer,Silivri,Sultanbeyli,Sultangazi,Tuzla,Zeytinburnu,Çatalca,Çekmeköy,Ümraniye,Üsküdar,Şile,Şişli|Islak hamburger,Sultanahmet köftesi,Kanlıca yoğurdu,Vefa bozası,Ortaköy kumpiri|Galata Kulesi,Kız Kulesi,Yerebatan Sarnıcı,Büyükada,Rumeli Hisarı,Kapalıçarşı|Vapurda simit atılan martı=Seagulls fed from the ferry;Erguvan zamanı=Judas tree season;Beykoz camı=Beykoz glass|212,216|41,59|39,77,16,10|39
+35|İzmir|Eg|Aliağa,Balçova,Bayraklı,Bayındır,Bergama,Beydağ,Bornova,Buca,Dikili,Foça,Gaziemir,Güzelbahçe,Karabağlar,Karaburun,Karşıyaka,Kemalpaşa,Kiraz,Konak,Kınık,Menderes,Menemen,Narlıdere,Seferihisar,Selçuk,Tire,Torbalı,Urla,Çeşme,Çiğli,Ödemiş|Boyoz,Kumru,Şambali,Söğüş,Bomba|Kemeraltı,Efes,Asansör,Kadifekale,Şirince,Bergama Akropolü|Ayçekirdeğine çiğdem demek=Calling sunflower seeds “çiğdem”;Enternasyonal Fuar=The International Fair;Gazeteci Hasan Tahsin=The journalist Hasan Tahsin|232|9,10,45||30
+36|Kars|Do|Akyaka,Arpaçay,Digor,Kağızman,Sarıkamış,Selim,Susuz|Gravyer peyniri,Kaz eti,Piti,Evelik aşı,Hangel|Ani Harabeleri,Katerina Köşkü,Kuyucuk Gölü,Allahuekber Dağları,Havariler Kilisesi|Doğu Ekspresi=The Eastern Express;Baltık mimarili taş evler=Baltic-style stone houses;Âşık atışmaları=Duels between folk poets|474|4,75,25,76||8
+37|Kastamonu|Ka|Abana,Araç,Azdavay,Ağlı,Bozkurt,Cide,Daday,Devrekani,Doğanyurt,Hanönü,Küre,Pınarbaşı,Seydiler,Taşköprü,Tosya,Çatalzeytin,İhsangazi,İnebolu,Şenpazar|Çekme helva,Banduma,Siyez bulguru,Taşköprü sarımsağı,Ekşili pilav|Valla Kanyonu,Horma Kanyonu,Küre Dağları,Gideros Koyu,Pompeiopolis,Ilıca Şelalesi|Şerife Bacı=The heroine Şerife Bacı;İstiklal Yolu=The Independence Trail;Taş baskı örtü=Block-printed cloth|366|74,18,19,78,57||20
+38|Kayseri|İç|Akkışla,Bünyan,Develi,Felahiye,Hacılar,Kocasinan,Melikgazi,Pınarbaşı,Sarıoğlan,Sarız,Talas,Tomarza,Yahyalı,Yeşilhisar,Özvatan,İncesu|Pastırma,Yağlama,Nevzine,Gilaburu suyu,Kaşığa kırk tane sığan mantı|Erciyes,Kapuzbaşı Şelaleleri,Kültepe,Gevher Nesibe Medresesi,Sultan Sazlığı,Soğanlı Vadisi|Mimar Sinan=The architect Sinan;Gesi Bağları=The song “Gesi Bağları”;Ticaret kafası=A head for business|352|1,46,50,51,58,66||16
+39|Kırklareli|Ma|Babaeski,Demirköy,Kofçaz,Lüleburgaz,Pehlivanköy,Pınarhisar,Vize|Hardaliye,Oğlak çevirme,Poyralı pekmezi,Meşe balı|İğneada Longozu,Dupnisa Mağarası,Kıyıköy,Aya Nikola Manastırı,Vize Küçük Ayasofya|Istrancalar=The Istranca Mountains;Kakava Şenlikleri=The Kakava festival|288|22,59|34|8
+40|Kırşehir|İç|Akpınar,Akçakent,Boztepe,Kaman,Mucur,Çiçekdağı|Çullama,Kaman cevizi,Cemele biberi,Çirleme,Besmeç|Cacabey Medresesi,Seyfe Gölü,Ahi Evran Külliyesi,Kalehöyük,Japon Bahçesi,Üçayak Kilisesi|Neşet Ertaş=The folk singer Neşet Ertaş;Ahilik=The Ahi guilds;Abdal müziği=The music of the Abdals|386|68,6,71,50,66|19|7
+41|Kocaeli|Ma|Başiskele,Darıca,Derince,Dilovası,Gebze,Gölcük,Kandıra,Karamürsel,Kartepe,Körfez,Çayırova,İzmit|Pişmaniye,Kandıra yoğurdu,Kabak çiçeği dolması,Değirmendere fındığı,Yarımca kirazı|Kartepe Kayak Merkezi,Ormanya,Maşukiye,Ballıkayalar,Osman Hamdi Bey Müzesi,Kerpe|SEKA kâğıt fabrikası=The SEKA paper mill;Hereke halısı=Hereke carpets;Nikomedia=Ancient Nicomedia|262|16,34,54,77|11|12
+42|Konya|İç|Ahırlı,Akören,Akşehir,Altınekin,Beyşehir,Bozkır,Cihanbeyli,Derbent,Derebucak,Doğanhisar,Emirgazi,Ereğli,Güneysınır,Hadim,Halkapınar,Hüyük,Ilgın,Kadınhanı,Karapınar,Karatay,Kulu,Meram,Sarayönü,Selçuklu,Seydişehir,Taşkent,Tuzlukçu,Yalıhüyük,Yunak,Çeltik,Çumra|Etli ekmek,Fırın kebabı,Sac arası,Mevlana şekeri,Düğün bamyası|Mevlana Müzesi,Çatalhöyük,İnce Minareli Medrese,Meke Gölü,Sille,Kelebekler Bahçesi|Şeb-i Arus=The Şeb-i Arus ceremonies;Tahıl ambarı olmak=Being the country's granary;Tarlanın ortasında açılan obruk=Sinkholes opening in the fields|332|3,68,6,7,26,32,70,33,51|71|31
+43|Kütahya|Eg|Altıntaş,Aslanapa,Domaniç,Dumlupınar,Emet,Gediz,Hisarcık,Pazarlar,Simav,Tavşanlı,Çavdarhisar,Şaphane|Cimcik,Sıkıcık çorbası,Tosunum,Gökçümen,Kızılcık tarhanası|Aizanoi,Murat Dağı,Dönenler Camii,Germiyan Sokağı,Yoncalı Kaplıcaları,Dumlupınar Şehitliği|Çini=Painted tiles;Evliya Çelebi'nin baba ocağı=The family home of Evliya Çelebi|274|3,10,11,16,26,45,64||13
+44|Malatya|Do|Akçadağ,Arapgir,Arguvan,Battalgazi,Darende,Doğanyol,Doğanşehir,Hekimhan,Kale,Kuluncak,Pütürge,Yazıhan,Yeşilyurt|Kuru kayısı,Kağıt kebabı,Kiraz yaprağı sarması,Köhnü üzümü|Arslantepe,Levent Vadisi,Günpınar Şelalesi,Somuncu Baba Külliyesi,Tohma Kanyonu|Dünyanın kuru kayısısı=The world's dried apricots;Aslanlı Kapı ve saray=The lion gate and its palace|422|2,21,23,24,46,58|62|13
+45|Manisa|Eg|Ahmetli,Akhisar,Alaşehir,Demirci,Gölmarmara,Gördes,Kula,Köprübaşı,Kırkağaç,Salihli,Saruhanlı,Sarıgöl,Selendi,Soma,Turgutlu,Yunusemre,Şehzadeler|Mesir macunu,Odun köfte,Sultaniye üzümü,Kırkağaç kavunu,Kula güveci|Spil Dağı,Sardes,Kula Peri Bacaları,Ağlayan Kaya,Aigai|Spil'in Tarzanı=The Tarzan of Mount Spil;Yılkı atları=Wild horses;Karun'un başkenti=The capital of King Croesus|236|9,10,20,35,43,64||17
+46|Kahramanmaraş|Ak|Afşin,Andırın,Dulkadiroğlu,Ekinözü,Elbistan,Göksun,Nurhak,Onikişubat,Pazarcık,Türkoğlu,Çağlayancerit|Dövme dondurma,Tarhana cipsi,Eli böğründe,Sömelek köftesi,Ravanda şerbeti|Başkonuş Yaylası,Germanicia,Yedi Kuyular,Ali Kayası,Döngel Mağaraları|Sütçü İmam=The hero Sütçü İmam;Ceviz oymacılığı=Walnut carving;Mahzuni Şerif=The folk poet Mahzuni Şerif|344|1,2,27,38,44,80,58||11
+47|Mardin|Gü|Artuklu,Dargeçit,Derik,Kızıltepe,Mazıdağı,Midyat,Nusaybin,Savur,Yeşilli,Ömerli|Sembusek,İkbebet,Kibe,Harire,Mavi badem şekeri|Deyrulzafaran Manastırı,Dara Antik Kenti,Kasımiye Medresesi,Zinciriye Medresesi,Mor Gabriel Manastırı,Beyazsu|Telkâri=Filigree silver;Süryani şarabı=Assyrian wine;Ovaya deniz gibi bakan taş evler=Stone houses looking over the plain|482|72,21,63,73|56|10
+48|Muğla|Eg|Bodrum,Dalaman,Datça,Fethiye,Kavaklıdere,Köyceğiz,Marmaris,Menteşe,Milas,Ortaca,Seydikemer,Ula,Yatağan|Çökertme kebabı,Çam balı,Çıntar,Bodrum mandalinası,Kabak çiçeği|Ölüdeniz,Kaunos,Kelebekler Vadisi,Kayaköy,Sedir Adası,Akyaka|Halikarnas Balıkçısı=The Fisherman of Halicarnassus;Ormancı türküsü=The song “Ormancı”;Dünyanın harikası bir mozole=A mausoleum among the Seven Wonders|252|7,9,15,20||13
+49|Muş|Do|Bulanık,Hasköy,Korkut,Malazgirt,Varto|Hez dolması,Çorti aşı,Cavbelek,Mırtöge|Murat Köprüsü,Hamurpet Gölü,Akdoğan Gölü,Arak Manastırı,Malazgirt Kalesi|1071 zaferi=The victory of 1071;Yemen türküsündeki yokuş=The steep road in the Yemen song;Ovayı kaplayan laleler=A plain covered in tulips|436|4,72,12,13,21,25||6
+50|Nevşehir|İç|Acıgöl,Avanos,Derinkuyu,Gülşehir,Hacıbektaş,Kozaklı,Ürgüp|Testi kebabı,Çömlekte kuru fasulye,Ağpakla,Dıvıl,Köftür|Göreme,Uçhisar Kalesi,Paşabağı,Zelve,Kaymaklı Yeraltı Şehri,Ortahisar|Sıcak hava balonları=Hot air balloons;Kızılırmak kilinden çömlek=Pots made of Kızılırmak clay;Peri bacaları=Fairy chimneys|384|68,38,40,51,66||8
+51|Niğde|İç|Altunhisar,Bor,Ulukışla,Çamardı,Çiftlik|Ditme,Mazaklı köfte,Mangır çorbası,Bor söğürme|Gümüşler Manastırı,Çiniligöl,Bolkar Dağları,Tyana Su Kemerleri,Demirkazık,Alaaddin Camii|Cam şişede gazoz=Gazoz in a glass bottle;Toros kurbağası=The Taurus frog;Patates tarlaları=Potato fields|388|1,68,38,42,33,50||6
+52|Ordu|Ka|Akkuş,Aybastı,Fatsa,Gölköy,Gülyalı,Gürgentepe,Kabadüz,Kabataş,Korgan,Kumru,Mesudiye,Perşembe,Ulubey,Çamaş,Çatalpınar,Çaybaşı,Ünye,İkizce|Melocan kavurması,Sakarca kavurması,Ünye pidesi,Galdirik,Pancar çorbası|Boztepe,Yason Burnu,Ulugöl,Perşembe Yaylası,Kurul Kalesi,Hoynat Adası|Fındık=Hazelnuts;Kadir İnanır=The actor Kadir İnanır;Sahilden tepeye teleferik=A cable car from the beach to the hilltop|452|28,55,58,60||19
+53|Rize|Ka|Ardeşen,Derepazarı,Fındıklı,Güneysu,Hemşin,Kalkandere,Pazar,Çamlıhemşin,Çayeli,İkizdere,İyidere|Muhlama,Enişte lokumu,Pepeçura,Hamsili pilav|Ayder Yaylası,Zilkale,Fırtına Deresi,Pokut Yaylası,Palovit Şelalesi,Huser Yaylası|Çay=Tea;Feretiko bezi=Feretiko cloth;Atmacacılık=Hunting with sparrowhawks|464|8,25,61|69|12
+54|Sakarya|Ma|Adapazarı,Akyazı,Arifiye,Erenler,Ferizli,Geyve,Hendek,Karapürçek,Karasu,Kaynarca,Kocaali,Pamukova,Sapanca,Serdivan,Söğütlü,Taraklı|Islama köfte,Dartılı keşkek,Uhut,Boşnak böreği|Acarlar Longozu,Poyrazlar Gölü,Justinianus Köprüsü,Taraklı Evleri,Maden Deresi,Doğançay Şelalesi|Tahta kaşık oymacılığı=Carved wooden spoons;Yeşil siyah tezahürat=Green and black football chants|264|11,14,81,41|16|16
+55|Samsun|Ka|19 Mayıs,Alaçam,Asarcık,Atakum,Ayvacık,Bafra,Canik,Havza,Kavak,Ladik,Salıpazarı,Tekkeköy,Terme,Vezirköprü,Yakakent,Çarşamba,İlkadım|Bafra pidesi,Kaz tiridi,Terme pidesi,Bafra nokulu|Bandırma Vapuru Müzesi,Kızılırmak Deltası,Amisos Tepesi,Şahinkaya Kanyonu,Ladik Gölü,Tekkeköy Mağaraları|19 Mayıs=19 May 1919;Amazon kadınları=The Amazons;Yaşar Doğu=The wrestler Yaşar Doğu|362|5,19,52,57,60||17
+56|Siirt|Gü|Baykan,Eruh,Kurtalan,Pervari,Tillo,Şirvan|Perde pilavı,Pervari balı,Kitel,İmçerket,Zivzik narı|Veysel Karani Türbesi,Botan Vadisi,Billoris Kaplıcası,İsmail Fakirullah Türbesi,Cas Evler|Tiftik battaniye=Mohair blankets;Türbeye vuran ekinoks ışığı=Equinox light striking a tomb;Dalından fıstık=Pistachios off the tree|484|72,13,73,65|47|7
+57|Sinop|Ka|Ayancık,Boyabat,Dikmen,Durağan,Erfelek,Gerze,Saraydüzü,Türkeli|Nokul,Yarısı cevizli mantı,Kestane balı,Islama,Kulak hamuru|Hamsilos Koyu,Erfelek Şelaleleri,İnceburun,Boyabat Kalesi,Akliman,Bazalt Kayalıkları|Fıçıda yaşayan Diyojen=Diogenes in his barrel;Türküye konu olmuş cezaevi=A prison that became a folk song;Maket gemicilik=Model ships|368|19,37,55||9
+58|Sivas|İç|Akıncılar,Altınyayla,Divriği,Doğanşar,Gemerek,Gölova,Gürün,Hafik,Kangal,Koyulhisar,Suşehri,Ulaş,Yıldızeli,Zara,İmranlı,Şarkışla|Madımak,Peskütan çorbası,Pezik turşusu,Sübura,Hingel|Divriği Ulu Camii,Balıklı Kaplıca,Gök Medrese,Gökpınar Gölü,Buruciye Medresesi,Sızır Şelalesi|Âşık Veysel=The folk poet Âşık Veysel;Kangal köpeği=The Kangal dog;Pir Sultan Abdal=The poet Pir Sultan Abdal|346|24,28,46,38,44,52,60,66||17
+59|Tekirdağ|Ma|Ergene,Hayrabolu,Kapaklı,Malkara,Marmaraereğlisi,Muratlı,Saray,Süleymanpaşa,Çerkezköy,Çorlu,Şarköy|Hayrabolu tatlısı,Yapıncak üzümü,Malkara eski kaşarı,Velimeşe bozası|Rakoczi Müzesi,Uçmakdere,Namık Kemal Evi,Mürefte,Ganos Dağı,Perinthos|Namık Kemal=The poet Namık Kemal;Kiraz Festivali=The Cherry Festival;Köftenin yanında acı sos=Hot sauce next to the köfte|282|17,22,34,39|16,10|11
+60|Tokat|Ka|Almus,Artova,Başçiftlik,Erbaa,Niksar,Pazar,Reşadiye,Sulusaray,Turhal,Yeşilyurt,Zile|Bat,Zile pekmezi,Erbaa yaprağı,Niksar cevizi,Narince üzümü|Ballıca Mağarası,Sebastopolis,Kaz Gölü,Hıdırlık Köprüsü,Latifoğlu Konağı,Almus Baraj Gölü|“Geldim, gördüm, yendim” sözü=“I came, I saw, I conquered”;Yazmacılık=Printed headscarves;Gazi Osman Paşa=Gazi Osman Pasha|356|5,52,55,58,66||12
+61|Trabzon|Ka|Akçaabat,Araklı,Arsin,Beşikdüzü,Dernekpazarı,Düzköy,Hayrat,Köprübaşı,Maçka,Of,Ortahisar,Sürmene,Tonya,Vakfıkebir,Yomra,Çarşıbaşı,Çaykara,Şalpazarı|Akçaabat köftesi,Vakfıkebir ekmeği,Hamsiköy sütlacı,Kuymak,Beton helva|Sümela Manastırı,Uzungöl,Çal Mağarası,Hıdırnebi Yaylası,Sera Gölü,Kızlar Manastırı|Bordo mavi=Claret and blue;Hasır bilezik=Woven gold bracelets;Kanuni'nin doğduğu şehir=The birthplace of Suleiman the Magnificent|462|69,28,29,53|25|18
+62|Tunceli|Do|Hozat,Mazgirt,Nazımiye,Ovacık,Pertek,Pülümür,Çemişgezek|Zerefet,Dağ sarımsağı,Babuko,Kırmızı benekli alabalık,Gulik|Munzur Gözeleri,Düzgün Baba,Pertek Kalesi,Pülümür Vadisi,Derviş Hücreleri|Dağ keçileri=Mountain goats;Sütü dökülen çoban Munzur=The shepherd Munzur and the spilt milk|428|12,23,24|25,44|8
+63|Şanlıurfa|Gü|Akçakale,Birecik,Bozova,Ceylanpınar,Eyyübiye,Halfeti,Haliliye,Harran,Hilvan,Karaköprü,Siverek,Suruç,Viranşehir|Şıllık tatlısı,İsot,Lebeni,Borani,Külünçe|Göbeklitepe,Balıklıgöl,Harran Kümbet Evleri,Karahantepe,Haleplibahçe Müzesi,Gümrük Hanı|Sıra gecesi=Sıra music nights;Kelaynak kuşları=Bald ibises;Hz. İbrahim'in ateşi=The fire of Abraham|414|2,21,27,47||13
+64|Uşak|Eg|Banaz,Eşme,Karahallı,Sivaslı,Ulubey|Alacatene,Döndürme,Karahallı ciğeri|Ulubey Kanyonu,Blaundus,Taşyaran Vadisi,Clandras Köprüsü,Pepouza|Karun Hazinesi=The Karun Treasure;Yörük kilimi=Yörük kilims|276|3,20,43,45||6
+65|Van|Do|Bahçesaray,Başkale,Edremit,Erciş,Gevaş,Gürpınar,Muradiye,Saray,Tuşba,Çaldıran,Çatak,Özalp,İpekyolu|Otlu peynir,Murtuğa,Kavut,İnci kefali,Keledoş|Akdamar Adası,Muradiye Şelalesi,Hoşap Kalesi,Çavuştepe,Artos Dağı|Bir gözü mavi bir gözü kehribar kedi=A cat with one blue and one amber eye;Serpme kahvaltı=A breakfast that fills the table;Savatlı gümüş=Niello silver|432|4,13,30,56,73||13
+66|Yozgat|İç|Akdağmadeni,Aydıncık,Boğazlıyan,Kadışehri,Saraykent,Sarıkaya,Sorgun,Yenifakılı,Yerköy,Çandır,Çayıralan,Çekerek,Şefaatli|Testi kebabı,Parmak çörek,Arabaşı,Madımak,Desti kebabı|Sarıkaya Roma Hamamı,Kerkenes Harabeleri,Çamlık Milli Parkı,Çapanoğlu Camii,Kazankaya Kanyonu,Behramşah Kalesi|Ülkenin ilk milli parkı=The country's first national park;Sürmeli türküsü=The song “Sürmeli”;Çapanoğulları=The Çapanoğlu dynasty|354|5,19,38,71,40,50,58,60||14
+67|Zonguldak|Ka|Alaplı,Devrek,Ereğli,Gökçebey,Kilimli,Kozlu,Çaycuma|Devrek simidi,Osmanlı çileği,Çaycuma manda yoğurdu,Uğmaç çorbası,Malay|Gökgöl Mağarası,Cehennemağzı Mağaraları,Filyos Tios Antik Kenti,Kapuz Plajı,Harmankaya Şelalesi,Maden Müzesi|Taş kömürü=Hard coal;Uzun Mehmet=Uzun Mehmet, who found the coal;Oyma baston=Carved walking sticks|372|74,14,81,78||8
+68|Aksaray|İç|Ağaçören,Eskil,Gülağaç,Güzelyurt,Ortaköy,Sarıyahşi,Sultanhanı|Bamya çorbası,Soğanlama,Çiğleme|Ihlara Vadisi,Sultanhanı Kervansarayı,Hasan Dağı,Eğri Minare,Selime Katedrali,Aşıklı Höyük|Malaklı köpeği=The Malaklı dog;Taptuk Emre=The dervish Taptuk Emre|382|6,40,42,50,51||8
+69|Bayburt|Ka|Aydıntepe,Demirözü|Lor dolması,Galacoş,Tel helva,Ekşi lahana,Süt böreği|Baksı Müzesi,Aydıntepe Yeraltı Şehri,Sırakayalar Şelalesi,Çımağıl Mağarası,Kop Dağı|Dede Korkut=Dede Korkut;Ehram=Ehram cloth;Şair Zihni=The poet Zihni|458|24,25,29,61|53|3
+70|Karaman|İç|Ayrancı,Başyayla,Ermenek,Kazımkarabekir,Sarıveliler|Divle obruk peyniri,Calla,Guymak,Ermenek cevizi|Binbir Kilise,Manazan Mağaraları,Taşkale Tahıl Ambarları,Maraspoli Mağarası,İncesu Mağarası,Karadağ|Türk Dil Bayramı=The Turkish Language Festival;Bisküvi fabrikaları=Biscuit factories|338|7,42,33||6
+71|Kırıkkale|İç|Bahşılı,Balışeyh,Delice,Karakeçili,Keskin,Sulakyurt,Yahşihan,Çelebi|Keskin tavası,Hasandede üzümü|Çeşnigir Köprüsü,Silah Sanayi Müzesi,Hasandede Camii,Karaahmetli Tabiat Parkı,Dinek Dağı,Sulu Mağara|Silah fabrikası=The weapons factory;Hacı Taşan=The folk singer Hacı Taşan|318|6,18,19,40,66|42|9
+72|Batman|Gü|Beşiri,Gercüş,Hasankeyf,Kozluk,Sason|Sason çileği,Şam böreği,Perde pilavı,Tayfi üzümü|Malabadi Köprüsü,Hasankeyf Kalesi,Mor Kiryakus Manastırı,Zeynel Bey Türbesi,Hallan Çemi|Petrol=Oil;Baraj yüzünden taşınan tarih=A history moved out of a dam's way|488|13,21,47,49,56|73|6
+73|Şırnak|Gü|Beytüşşebap,Cizre,Güçlükonak,Silopi,Uludere,İdil|Suryaz,Kutlık,Serbıdev,Hekeheşandi,Fıreydin|Cudi Dağı,Kırmızı Medrese,Finik Kalesi,Mem ü Zin Türbesi,Faraşin Yaylası,Nuh Peygamber Türbesi|Mem ile Zin=The love story of Mem and Zin;El-Cezeri=The engineer al-Jazari;Şal şepik=Şal şepik cloth|486|30,47,56,65|72|7
+74|Bartın|Ka|Amasra,Kurucaşile,Ulus|Pumpum çorbası,Amasra salatası,Halışka,Kabak burması|Kuşkayası Yol Anıtı,Güzelcehisar Lav Sütunları,İnkumu,Ulukaya Şelalesi,Çakraz,Gürcüoluk Mağarası|Tel kırma=Tel kırma embroidery;Galla Pazarı=The women's market;Ahşap tekne ustaları=Wooden boat builders|378|78,37,67||4
+75|Ardahan|Do|Damal,Göle,Hanak,Posof,Çıldır|Göle kaşarı,Kaz eti,Feselli,Evelik çorbası,Posof elması|Çıldır Gölü,Şeytan Kalesi,Aktaş Gölü,Yalnızçam Yaylası,Kura Nehri|Damal bebeği=Damal dolls;Kafkas arısı=The Caucasian bee;Dağa düşen Atatürk silüeti=Atatürk's silhouette on a mountain|478|8,25,36||6
+76|Iğdır|Do|Aralık,Karakoyunlu,Tuzluca|Bozbaş,Taş köfte,Patlıcan reçeli,Omaç helvası,Katık aşı|Ejder Kervansarayı,Tuzluca Tuz Mağaraları,Gökkuşağı Tepeleri,Korhan Yaylası,Karakale|Üç ülkeye sınır olmak=Bordering three countries;Koç başlı mezar taşları=Ram-shaped gravestones|476|4,36||4
+77|Yalova|Ma|Altınova,Armutlu,Termal,Çiftlikköy,Çınarcık||Yürüyen Köşk,Sudüşen Şelalesi,Delmece Yaylası,Karaca Arboretum,Hersek Lagünü,Çobankale,Dipsiz Göl|Kesme çiçek seraları=Cut flower greenhouses;Kesilmeyip kaydırılan çınar=The plane tree a house was moved for;Atatürk'ün kaplıcası=Atatürk's hot springs|226|16,41|34|6
+78|Karabük|Ka|Eflani,Eskipazar,Ovacık,Safranbolu,Yenice|Safranlı lokum,Peruhi,Safranbolu bükmesi,Göbü|Yörük Köyü,İncekaya Su Kemeri,Cinci Hanı,Kristal Teras,Hadrianopolis,Bulak Mencilis Mağarası|Demir çelik fabrikası=The steelworks;Safran=Saffron;Ahşap konaklar=Timber mansions|370|74,14,18,37,67||6
+79|Kilis|Gü|Elbeyli,Musabeyli,Polateli|Cennet çamuru,Kübbülmüşviyye,Şıhıl mahşi,Lebeniye,Horoz karası üzümü|Ravanda Kalesi,Oylum Höyük,Neşet Efendi Konağı,Canbolat Paşa Camii,Şurahbil bin Hasene Türbesi|Yorgancılık=Quilt making;1995'te il olmak=Becoming a province in 1995|348|27|31|4
+80|Osmaniye|Ak|Bahçe,Düziçi,Hasanbeyli,Kadirli,Sumbas,Toprakkale|Yer fıstığı,Tirşik,Kadirli turpu,Bayram kömbesi|Karatepe-Aslantaş,Kastabala,Zorkun Yaylası,Haruniye Kaplıcaları,Karaçay Şelalesi,Ala Cami|Yer fıstığının başkenti=The peanut capital;Çift dilli Geç Hitit yazıtı=A bilingual Late Hittite inscription|328|1,27,31,46||7
+81|Düzce|Ka|Akçakoca,Cumayeri,Gölyaka,Gümüşova,Kaynaşlı,Yığılca,Çilimli|Mancarlı pide,Melengüccegi tatlısı,Akçakoca fındığı|Güzeldere Şelalesi,Efteni Gölü,Fakıllı Mağarası,Prusias ad Hypium,Samandere Şelalesi,Topuk Yaylası,Kardüz Yaylası|81 plakayla son il olmak=Being the last province, number 81;Melen'de rafting=Rafting on the Melen|380|14,54,67||8`;
 const S=s=>s?s.split(','):[];
-const C=RAW.split('\n').map(l=>{const p=l.split('|');return{no:+p[0],ad:p[1],b:p[2],ilce:S(p[3]),yemek:S(p[4]),yer:S(p[5])}});
+const C=RAW.split('\n').map(l=>{const p=l.split('|');return{no:+p[0],ad:p[1],b:p[2],ilce:S(p[3]),yemek:S(p[4]),yer:S(p[5]),gurur:p[6].split(';').map(x=>x.split('=')),kod:S(p[7]),komsu:S(p[8]).map(Number),yakin:S(p[9]).map(Number),n:+p[10]}});
 // Bu illerde de sahiplenilen lezzetler: yanlış şık olarak çıkmasın
-const ORTAK={56:['Büryan'],37:['Etli ekmek'],5:['Bamya çorbası'],15:['Nokul'],32:['Nokul']};
+const ORTAK={1:['Bolkar Dağları','Demirkazık'],2:['Analı kızlı','Ters lale'],3:['Arabaşı','Peri bacaları'],4:['Evelik dolması','Tel helva'],5:['Bamya çorbası','Eli böğründe','Madımak'],6:['Frig Vadisi','Telkâri'],7:['Arabaşı','Tahinli pide','Patlıcan reçeli','Kesme çiçek seraları','Peri bacaları'],9:['Kabak çiçeği dolması','Beyaz altın pamuk'],10:['Kabak çiçeği'],11:['Ahşap konaklar'],12:['Peri bacaları'],14:['Kızılcık tarhanası','Patates tarlaları'],15:['Nokul','Arabaşı'],16:['Kestane balı','Çini','Ahşap konaklar'],18:['Kızılcık tarhanası'],19:['Madımak'],20:['Cam şişede gazoz'],21:['Beyaz altın pamuk'],25:['Kop Dağı','Ehram','Peri bacaları'],26:['Frig Vadisi','Metristepe Anıtı','Ahşap konaklar'],27:['Analı kızlı','Oruk'],29:['Evelik aşı','Evelik çorbası'],31:['Patlıcan reçeli'],32:['Nokul','Arabaşı','Tahinli pide'],33:['Patlıcan reçeli','Bolkar Dağları','Demirkazık','Tahinli pide'],34:['Kestane balı'],35:['Kabak çiçeği dolması','Boşnak böreği','Kesme çiçek seraları','Beyaz altın pamuk','Patates tarlaları'],36:['Hingel','Evelik dolması'],37:['Etli ekmek'],38:['Kömbe','Yılkı atları'],42:['Tahinli pide','Yılkı atları','Tahta kaşık oymacılığı'],43:['Arabaşı','İznik çinisi'],44:['Kömbe','Analı kızlı'],45:['Arabaşı','Peri bacaları'],46:['Ters lale'],47:['Kaburga dolması'],48:['Kabak çiçeği dolması','Ahşap tekne ustaları'],51:['Tahinli pide'],53:['Guymak'],54:['Islama','Fındık','Patates tarlaları','Ahşap konaklar'],56:['Büryan'],58:['Hangel','Kömbe','Evelik aşı','Evelik çorbası'],60:['Madımak'],61:['Guymak'],63:['Beyaz altın pamuk'],65:['Peri bacaları'],70:['Batırık','Kuymak'],73:["Nuh'un gemisinin arandığı dağ"],75:['Hingel','Evelik dolması'],76:['Hingel','Evelik dolması','Kuymak','Guymak','Tel helva','Kaya tuzu','Nuh Peygamber Türbesi'],77:['Kestane balı'],79:['Kerebiç','Oruk','Analı kızlı'],81:['Kızılcık tarhanası']};
 
 // Dil seçimi bütün Anıl Apps uygulamalarında ortaktır (?lang=en ya da ?lang=tr ile de açılır)
 const EN=(()=>{const q=new URLSearchParams(location.search).get('lang');let d=q==='en'||q==='tr'?q:null;try{if(d)localStorage.setItem('dil',d);else d=localStorage.getItem('dil')}catch(e){}return(d||((navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en'))==='en'})();
@@ -194,45 +194,84 @@ const in_=s=>s+"'"+(vow(s)?'n':'')+uy(s)+'n';
 const de=s=>s==='Kocaeli'?"Kocaeli'nde":s+"'"+(/[fstkçşhp]$/.test(low(s))?'t':'d')+(/[aıou]/.test(lastV(s))?'a':'e');
 const e_=s=>s==='Kocaeli'?"Kocaeli'ne":s+"'"+(vow(s)?'y':'')+(/[aıou]/.test(lastV(s))?'a':'e');
 
-function yanlis(il,alan,ayni){ // başka illerden 3 farklı şık
-  const yasak=new Set([...il[alan],...(ORTAK[il.no]||[])]);
-  let iller=mix(C.filter(c=>c!==il&&(ayni?c.b===il.b:c.b!==il.b)));
+// Bir ili tekrar çözene önce görmediği sorular gelsin: son görülenler cihazda tutulur
+let GOR={};try{GOR=JSON.parse(localStorage.getItem('nerelisin-goruldu'))||{}}catch(e){}
+const gordu=(no,k)=>{const l=(GOR[no]||[]).filter(x=>x!==k);l.push(k);GOR[no]=l.slice(-120);try{localStorage.setItem('nerelisin-goruldu',JSON.stringify(GOR))}catch(e){}};
+const taze=(no,tur,l,ad=x=>x)=>{const g=GOR[no]||[];return mix(l).map(x=>[g.indexOf(tur+ad(x)),x]).sort((a,b)=>a[0]-b[0]).map(a=>a[1])};
+const isim=x=>Array.isArray(x)?x[0]:x,yazi=x=>Array.isArray(x)?(EN?x[1]:x[0]):x,ilk=s=>low(s).split(' ')[0];
+function yanlis(il,alan,ayni,kac=3){ // başka illerden farklı şıklar
+  const yasak=new Set([...il[alan].map(isim),...(ORTAK[il.no]||[])]),kokler=new Set(alan==='ilce'?[]:il[alan].map(x=>ilk(isim(x))));
   const out=[];
-  for(const c of iller){const u=c[alan].filter(x=>!yasak.has(x));if(u.length){const t=pick(u);yasak.add(t);out.push({t,p:0,il:c})}if(out.length===3)break}
+  for(const c of mix(C.filter(c=>c!==il&&(ayni?c.b===il.b:c.b!==il.b)))){
+    const u=c[alan].filter(x=>!yasak.has(isim(x))&&(alan==='ilce'||!kokler.has(ilk(isim(x)))));
+    if(u.length){const t=pick(u);yasak.add(isim(t));kokler.add(ilk(isim(t)));out.push({t:yazi(t),p:0,il:c})}if(out.length===kac)break}
   return out;
 }
 const DOGRU=EN?['Fine, you knew that one.','Come on in.','I smell a true local.','You have to be born there to know that.','Your aunt would be proud.']:['Tamam, bunu bildin.','Kapıdan içeri buyur.','Hemşehri kokusu aldım.','Bunu bilmek için orada doğmak lazımdı.','Teyzen duysa gururlanır.'];
+const SOZ={
+ ilce:EN?["Which of these is a district of {il}?","You are writing a {il} address. Which district can it be?","The bus is announcing {il} stops. Which one is real?","Which of these sends its children to school in {il}?"]:["Bunlardan hangisi {in} ilçesi?","{il} adresi yazıyorsun. İlçe hanesine hangisi gelir?","{il} otogarında anons var. Hangi ilçenin dolmuşu kalkıyor?","Akraban “{de} bir ilçedeyim” dedi. Hangisinde olabilir?"],
+ yemek:EN?["Your mum called: “Eat this when you are in {il}.” What did she mean?","Say {il}. What lands on the table?","A parcel arrived from {il}. What is in it?","The {il} association is cooking. What is on the menu?","Which of these would someone from {il} call “ours”?","Your aunt in {il} says “you have not eaten a thing” and brings out…"]:["Annen aradı, \"{de} yenir\" dedi. Hangisi?","{il} deyince sofraya hangisi gelir?","{il} kolisi geldi. İçinden hangisi çıkar?","{il} dernek gecesinde mönüde hangisi var?","Hangisine bir {li} \"o bizim\" der?","{il}daki teyzen \"hiçbir şey yemedin\" deyip hangisini getirir?"],
+ yer:EN?["Guests have arrived and you are the {il} guide. Where do you take them?","Which of these is in {il}?","You found an old photo of {il}. What could be in the background?","A {il} travel leaflet. Which one is on the cover?","School trip inside {il}. Where does the bus stop?","Which one can you visit without leaving {il}?"]:["Misafir geldi, {il} gezdireceksin. Nereye götürürsün?","Bunlardan hangisi {de}?","Eski bir {il} fotoğrafı buldun. Arka planda hangisi olabilir?","{il} tanıtım broşürü basılıyor. Kapağa hangisi girer?","Okul gezisi il dışına çıkmıyor. {de} otobüs nerede durur?","Hangisini {in} dışına çıkmadan gezersin?"],
+ gurur:EN?["What makes people from {il} puff up their chests?","Which of these belongs to {il}?","Someone asks what {il} is known for. What do you say?","Which one would be on the {il} stand at a fair?"]:["{il} denince göğüs kabartan hangisi?","Hangisi {il} ile anılır?","\"{in} nesi meşhur?\" dediler. Hangisini söylersin?","Memleket günlerinde {il} standında hangisi olur?"],
+ kacak:{ilce:EN?"One of these districts is not in {il}. Which one is the impostor?":"Şu ilçelerden biri {il} sınırlarında değil. Hangisi kaçak?",yer:EN?"Three of these are in {il}, one is not. Which one is the impostor?":"Bunların üçü {de}, biri değil. Hangisi kaçak?",yemek:EN?"One of these sneaked onto the {il} table from elsewhere. Which one?":"Biri {il} sofrasına başka yerden sızmış. Hangisi?"}
+};
 function sorular(il){
-  const q=[],soru=(s,d,y)=>q.push({s,o:mix([{t:d,p:1},...y])});
-  const near=mix(C.filter(c=>c!==il&&c.b===il.b)).slice(0,3);
-  soru(_(`Isınma turu. ${in_(il.ad)} plakası kaç?`,`Warm-up. What is the licence plate code of ${il.ad}?`),plk(il.no),near.map(c=>({t:plk(c.no),p:0,il:c})));
-  const d=mix(il.ilce);
-  soru(_(`Bunlardan hangisi ${in_(il.ad)} ilçesi?`,`Which of these is a district of ${il.ad}?`),d[0],yanlis(il,'ilce',true));
-  const y=mix(il.yemek),g=mix(il.yer);
-  const ek=[];
-  if(d.length>3){const f=yanlis(il,'ilce',true)[0];
-    ek.push(()=>q.push({s:_(`Şu ilçelerden biri ${il.ad} sınırlarında değil. Hangisi kaçak?`,`One of these districts is not in ${il.ad}. Which one is the impostor?`),not:1,o:mix([{t:f.t,p:1,il:f.il},...d.slice(1,4).map(t=>({t,p:0}))])}))}
-  const ys=EN?[`Your mum called: "Eat this when you are in ${il.ad}." What did she mean?`,`Say ${il.ad}. What lands on the table?`]:[`Annen aradı, "${de(il.ad)} yenir" dedi. Hangisi?`,`${il.ad} deyince sofraya hangisi gelir?`];
-  const gs=EN?[`Guests have arrived and you are the ${il.ad} guide. Where do you take them?`,`Which of these is in ${il.ad}?`,`You found an old photo of ${il.ad}. What could be in the background?`]:[`Misafir geldi, ${il.ad} gezdireceksin. Nereye götürürsün?`,`Bunlardan hangisi ${de(il.ad)}?`,`Eski bir ${il.ad} fotoğrafı buldun. Arka planda hangisi olabilir?`];
-  y.forEach((t,i)=>ek.push(()=>soru(ys[i],t,yanlis(il,'yemek'))));
-  g.forEach((t,i)=>ek.push(()=>soru(gs[i],t,yanlis(il,'yer'))));
-  // en az bir yer sorusu kalsın
-  const yerIx=ek.length-g.length,sec=[...ek.slice(0,yerIx).slice(0,3),...ek.slice(yerIx)].slice(0,4);
-  sec.forEach(f=>f());
+  const no=il.no,dadak=de(il.ad).split("'")[1],doldur=s=>s.replace('{il}daki',il.ad+"'"+(no===41?'nde':dadak)+'ki').replace(/\{il\}/g,il.ad).replace(/\{in\}/g,in_(il.ad)).replace(/\{de\}/g,de(il.ad)).replace(/\{li\}/g,li(il.ad)).replace(/^./,c=>c.toLocaleUpperCase(EN?'en':'tr'));
+  const kalip=tur=>{const s=taze(no,'s'+tur,SOZ[tur].map((_,i)=>i))[0];gordu(no,'s'+tur+s);return doldur(SOZ[tur][s])};
+  const kim=n=>C[n-1],sik=(c,t)=>({t,p:0,il:c});
+  // Bir alandan soru: önce bu ilde daha az çıkmış olan seçilir
+  const sor1=tur=>{const x=taze(no,tur[0]+tur[1]+':',il[tur],isim)[0];gordu(no,tur[0]+tur[1]+':'+isim(x));return{s:kalip(tur),o:mix([{t:yazi(x),p:1},...yanlis(il,tur,tur==='ilce')])}};
+  const kacak=tur=>{const f=yanlis(il,tur,tur==='ilce',1)[0],u=taze(no,tur[0]+tur[1]+':',il[tur],isim).slice(0,3);u.forEach(x=>gordu(no,tur[0]+tur[1]+':'+isim(x)));return{s:doldur(SOZ.kacak[tur]),not:1,o:mix([{t:f.t,p:1,il:f.il},...u.map(t=>({t,p:0}))])}};
+  const bolge=mix(C.filter(c=>c!==il&&c.b===il.b)),uzak=mix([...new Set(il.komsu.flatMap(n=>kim(n).komsu))].filter(n=>n!==no&&!il.komsu.includes(n)&&!il.yakin.includes(n))).map(kim);
+  const isin={
+    plaka:()=>({s:_(`Isınma turu. ${in_(il.ad)} plakası kaç?`,`Warm-up. What is the licence plate code of ${il.ad}?`),o:mix([{t:plk(no),p:1},...bolge.slice(0,3).map(c=>sik(c,plk(c.no)))])}),
+    kod:()=>({s:_(`Ev telefonu çalıyor, arayan ${il.ad}. Numara hangi kodla başlar?`,`The landline rings and the call is from ${il.ad}. Which area code is it?`),o:mix([{t:'0'+pick(il.kod),p:1},...bolge.slice(0,3).map(c=>sik(c,'0'+c.kod[0]))])}),
+    komsu:()=>{const d=kim(pick(il.komsu));return{s:_(`${il.ad} sınırını geçtin. Hangi ile girmiş olabilirsin?`,`You just crossed the ${il.ad} border. Which province can you be in?`),kom:1,o:mix([{t:d.ad,p:1},...uzak.slice(0,3).map(c=>({t:c.ad,p:0,uz:c}))])}},
+    yabanci:()=>{const f=uzak[0];return{s:_(`Bunlardan hangisi ${in_(il.ad)} komşusu değil?`,`Which of these does not border ${il.ad}?`),kom:2,o:mix([{t:f.ad,p:1},...mix(il.komsu).slice(0,3).map(n=>({t:kim(n).ad,p:0}))])}},
+    kacilce:()=>{const o=new Set([il.n]);while(o.size<4){const k=il.n+(1+(Math.random()*Math.max(3,il.n*.4)|0))*(Math.random()<.5?-1:1);if(k>1)o.add(k)}return{s:_(`Merkez dahil ${in_(il.ad)} kaç ilçesi var?`,`How many districts does ${il.ad} have, counting the centre?`),sayi:1,o:[...o].sort((a,b)=>a-b).map(k=>({t:String(k),p:k===il.n?1:0}))}}
+  };
+  const ac=['plaka','kod','kacilce'];if(uzak.length>2)ac.push('komsu');if(uzak.length&&il.komsu.length>2)ac.push('yabanci');
+  const w=taze(no,'w:',ac)[0];gordu(no,'w:'+w);
+  const q=[isin[w]()],var3=['ilce','yer','yemek'].filter(k=>il[k].length>3);
+  const kt=var3.length?taze(no,'k:',var3)[0]:null;if(kt)gordu(no,'k:'+kt);
+  const orta=[kt?kacak(kt):sor1('yer')];
+  ['ilce','yemek','yer','gurur'].forEach(k=>{if(il[k].length&&orta.length<5&&k!==kt)orta.push(sor1(k))});
+  while(orta.length<5){const k=taze(no,'e:',['yer','gurur',...(il.yemek.length>1?['yemek']:[])].filter(k=>k!==kt||il[k].length>4))[0];gordu(no,'e:'+k);const s=sor1(k);if(orta.some(x=>x.o.some(a=>a.p===1&&s.o.some(b=>b.p===1&&b.t===a.t))))continue;orta.push(s)}
+  q.push(...mix(orta));
   const R=EN?[
     {s:`You see a car with a ${plk(il.no)} plate on the motorway. Your reaction?`,o:[['Honk, wave, chat from the next lane if needed',1],['I quietly think "one of ours"',.6],['Why would I look at the plate?',0]]},
     {s:`Someone you just met is from ${il.ad} too. Your first words?`,o:[['"Whose family are you?"',1],['"Oh, which part?"',.7],['"Nice to meet you."',0]]},
     {s:`You are driving back from ${il.ad}. What is in the boot?`,o:[['It will not close, and there is a sack on my lap',1],['A jar of something, contents unknown',.6],['My suitcase',0]]},
     {s:`Someone speaks badly of ${il.ad}. What do you do?`,o:[['We can say it. Others cannot.',1],['I laugh, but I take note',.6],['I say they may have a point',0]]},
     {s:`When were you last in ${il.ad}?`,o:[['I am there now, or I just got back',1],['Last holiday',.7],['I could not find it without navigation',0]]},
-    {s:`Somebody asks: "What is there in ${il.ad} anyway?"`,o:[['My forty-minute talk is ready',1],['I list the food until they go quiet',.7],['I wonder about that too',0]]}]:[
+    {s:`Somebody asks: "What is there in ${il.ad} anyway?"`,o:[['My forty-minute talk is ready',1],['I list the food until they go quiet',.7],['I wonder about that too',0]]},
+    {s:`The news says "${il.ad}". What do you do?`,o:[['Hush everyone and turn up the volume',1],['Look up for a moment',.6],['Change the channel',0]]},
+    {s:`Who do you know in ${il.ad}?`,o:[['Ask me who I do not know',1],['An uncle and the man at the petrol station',.6],['The navigation lady',0]]},
+    {s:`How do you take the road to ${il.ad}?`,o:[['By heart, including where the tea is good',1],['I know it after the last junction',.6],['I follow the lorry in front',0]]},
+    {s:`A friend is going to ${il.ad}. What do you say?`,o:[['"Say you know me, they will look after you"',1],['"Bring something back"',.6],['"Where is that again?"',0]]},
+    {s:`What happens to your accent when you talk to ${il.ad} on the phone?`,o:[['It moves back in within ten seconds',1],['One or two words slip out',.7],['I need subtitles',0]]},
+    {s:`A wedding invitation arrives from ${il.ad}.`,o:[['I am already dancing in the front row',1],['I send gold with someone who is going',.6],['Whose wedding is it?',0]]},
+    {s:`Jars from ${il.ad} in your fridge?`,o:[['The fridge is theirs, I rent a shelf',1],['One, and I guard it',.7],['Only supermarket ones',0]]},
+    {s:`The ${il.ad} team is playing tonight.`,o:[['I lost my voice before kick-off',1],['I check the score later',.6],['They have a team?',0]]},
+    {s:`Someone mispronounces a village near ${il.ad}.`,o:[['I correct them and tell its history',1],['I smile quietly',.6],['I thought that was right',0]]},
+    {s:`Your phone's weather app shows…`,o:[[`${il.ad} first, then where I live`,1],[`${il.ad} is somewhere on the list`,.7],['Only where I live',0]]}]:[
     {s:`Otoyolda ${plk(il.no)} plakalı araba gördün. Tepkin?`,o:[['Korna, selam, gerekirse yan şeritten sohbet',1],['İçimden "bizimkiler" derim',.6],['Plakaya niye bakayım?',0]]},
     {s:`Yeni tanıştığın biri de ${li(il.ad)} çıktı. İlk cümlen?`,o:[['"Kimlerdensin?"',1],['"Aaa, neresinden?"',.7],['"Ne güzel, memnun oldum."',0]]},
     {s:`${il.ad} dönüşü arabanın bagajında ne var?`,o:[['Bagaj kapanmıyor, bir çuval da kucağımda',1],['Bir kavanoz bir şey, içini bilmiyorum',.6],['Bavulum',0]]},
     {s:`Biri ${il.ad} hakkında kötü konuştu. Ne yaparsın?`,o:[['Biz konuşuruz, başkası konuşamaz',1],['Gülerim ama not alırım',.6],['Haklı olabilir, derim',0]]},
     {s:`En son ne zaman ${e_(il.ad)} gittin?`,o:[['Zaten oradayım ya da daha yeni döndüm',1],['Geçen bayram',.7],['Navigasyonsuz bulamam',0]]},
-    {s:`Birisi "${de(il.ad)} ne var ki?" dedi.`,o:[['Kırk dakikalık sunumum hazır',1],['Yemeklerini sayarım, susar',.7],['Ben de merak ediyorum',0]]}];
-  mix(R).slice(0,2).forEach((r,i)=>q.splice(i?q.length:3,0,{s:r.s,ref:1,o:r.o.map(([t,p])=>({t,p}))}));
+    {s:`Birisi "${de(il.ad)} ne var ki?" dedi.`,o:[['Kırk dakikalık sunumum hazır',1],['Yemeklerini sayarım, susar',.7],['Ben de merak ediyorum',0]]},
+    {s:`Haberlerde ${il.ad} geçti. Ne yaparsın?`,o:[['Herkesi susturup sesi açarım',1],['Kafamı kaldırır bakarım',.6],['Kanalı değiştiririm',0]]},
+    {s:`${de(il.ad)} kimi tanırsın?`,o:[['Kimi tanımadığımı sor',1],['Bir dayı, bir de benzinlikteki abi',.6],['Navigasyondaki kadını',0]]},
+    {s:`${il.ad} yolunu nasıl gidersin?`,o:[['Ezbere, çayın nerede güzel olduğu dahil',1],['Son kavşaktan sonrasını bilirim',.6],['Öndeki kamyonu takip ederim',0]]},
+    {s:`Arkadaşın ${e_(il.ad)} gidiyor. Ne dersin?`,o:[['"Selamımı söyle, sana bakarlar"',1],['"Gelirken bir şey getir"',.6],['"Neredeydi orası?"',0]]},
+    {s:`Memleketle telefonda konuşunca ağzın ne oluyor?`,o:[['On saniyede şiveye dönüyor',1],['Bir iki kelime kaçıyor',.7],['Altyazı istiyorum',0]]},
+    {s:`${il.ad} tarafından düğün davetiyesi geldi.`,o:[['Halayın başındayım bile',1],['Gidenle altın yollarım',.6],['Kimin düğünü bu?',0]]},
+    {s:`Buzdolabında memleketten gelme kavanoz var mı?`,o:[['Dolap onların, ben bir raf kiraladım',1],['Bir tane var, kimseye elletmem',.7],['Marketten aldıklarım var',0]]},
+    {s:`Bu akşam ${il.ad} takımının maçı var.`,o:[['Daha maç başlamadan sesim kısıldı',1],['Sonra skora bakarım',.6],['Takımı mı varmış?',0]]},
+    {s:`Biri ${il.ad} köylerinden birinin adını yanlış söyledi.`,o:[['Düzeltir, üstüne tarihini anlatırım',1],['İçimden gülerim',.6],['Ben de öyle biliyordum',0]]},
+    {s:`Telefonunun hava durumunda ne yazıyor?`,o:[[`Önce ${il.ad}, sonra oturduğum yer`,1],[`${il.ad} listede bir yerlerde`,.7],['Sadece oturduğum yer',0]]}];
+  taze(no,'r:',R.map((_,i)=>i)).slice(0,2).forEach((n,i)=>{gordu(no,'r:'+n);const r=R[n];q.splice(i?q.length:3,0,{s:r.s,ref:1,o:mix(r.o).map(([t,p])=>({t,p}))})});
   return q;
 }
 
@@ -284,8 +323,10 @@ function ver(k){
   const d=q.o.find(x=>x.p===1);let m;
   if(!o)m=_('Süre bitti. Anneni aradın, açmadı galiba.','Time is up. You called your mum and she did not answer.');
   else if(q.ref)m=o.p===1?_('İşte bu, belge gerektirmeyen cevap.','That answer needs no paperwork.'):o.p?_('Fena değil, ama köy kahvesi bunu tartışır.','Not bad, but the village café will debate it.'):_('Bunu memlekette sesli söyleme.','Do not say that out loud back home.');
-  else if(o.p)m=pick(DOGRU)+(q.not?_(` ${d.t} ${de(d.il.ad)}.`,` ${d.t} is in ${d.il.ad}.`):'');
-  else if(q.not)m=_(`${o.t} gayet de sizin ilçeniz. Kaçak olan ${d.t}, o ${de(d.il.ad)}.`,`${o.t} is very much yours. The impostor is ${d.t}, from ${d.il.ad}.`);
+  else if(o.p)m=pick(DOGRU)+(q.not?_(` ${d.t} ${in_(d.il.ad)}.`,` ${d.t} belongs to ${d.il.ad}.`):'');
+  else if(q.not)m=_(`${o.t} gayet de sizin. Kaçak olan ${d.t}, o ${in_(d.il.ad)}.`,`${o.t} is very much yours. The impostor is ${d.t}, from ${d.il.ad}.`);
+  else if(q.kom)m=q.kom>1?_(`${o.t} bitişik komşunuz, duymasın. Komşu olmayan ${d.t}.`,`${o.t} is right next door, do not let them hear that. The odd one out is ${d.t}.`):_(`${o.t} ile sınırınız yok, arada başka il var. Doğrusu ${d.t}.`,`You share no border with ${o.t}. The answer was ${d.t}.`);
+  else if(q.sayi)m=_(`Merkezle birlikte ${d.t} ilçe var. Birini saymayı unuttun ya da komşudan ekledin.`,`There are ${d.t}, centre included.`);
   else m=o.il?_(`O ${in_(o.il.ad)}. ${li(o.il.ad)} hemşehrilerin selam söyledi.`,`That one is ${o.il.ad}. Your people in ${o.il.ad} say hello.`):_('Olmadı.','Nope.');
   $('.say').textContent=m;
   $('#n').innerHTML=`<button class="go">${i+1<Q.length?_('Devam','Next'):_('Sonucu göster','Show my result')}</button>`;
